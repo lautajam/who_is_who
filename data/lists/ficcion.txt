@@ -1,0 +1,633 @@
+#Los Simpson
+@en
+Homero Simpson|Homer Simpson
+Bart Simpson|Bart Simpson
+Lisa Simpson|Lisa Simpson
+Maggie Simpson|Maggie Simpson
+Abraham Simpson|Abraham Simpson
+Ned Flanders|Ned Flanders
+Moe Szyslak|Moe Szyslak
+Barney Gómez|Barney Gumble
+Señor Burns|Charles Montgomery Burns
+Smithers|Waylon Smithers
+Milhouse|Milhouse Van Houten
+Nelson|Nelson Muntz
+Ralph Wiggum|Ralph Wiggum
+Jefe Gorgory|Clancy Wiggum
+Krusty|Krusty the Clown
+Director Skinner|Seymour Skinner
+Edna Krabappel|Edna Krabappel
+Otto|Otto Mann
+Lenny|Lenny Leonard
+Carl|Carl Carlson
+Patty Bouvier|Patty Bouvier
+Selma Bouvier|Selma Bouvier
+Bob Patiño|Sideshow Bob
+Troy McClure|Troy McClure
+Comic Book Guy|Comic Book Guy
+Willie|Groundskeeper Willie
+
+#Dibujos animados
+@en
+Bob Esponja|SpongeBob SquarePants (character)
+Patricio Estrella|Patrick Star
+Calamardo|Squidward Tentacles
+Don Cangrejo|Eugene H. Krabs
+Arenita|Sandy Cheeks
+Gary el caracol|Gary the Snail
+
+@en
+Eric Cartman|Eric Cartman
+Stan Marsh|Stan Marsh
+Kyle Broflovski|Kyle Broflovski
+Kenny McCormick|Kenny McCormick
+Butters|Butters Stotch
+Towelie|Towelie
+
+@en
+Peter Griffin|Peter Griffin
+Lois Griffin|Lois Griffin
+Stewie Griffin|Stewie Griffin
+Brian Griffin|Brian Griffin
+Meg Griffin|Meg Griffin
+Glenn Quagmire|Glenn Quagmire
+
+@en
+Rick Sánchez|Rick Sanchez
+Summer|Summer Smith
+Beth|Beth Smith
+Jerry|Jerry Smith
+Mr. Meeseeks|Mr. Meeseeks
+
+@en
+Dipper|Dipper Pines
+Mabel|Mabel Pines
+Tío Stan|Stanley Pines
+Soos|Soos Ramirez
+Wendy|Wendy Corduroy
+
+@en
+Finn el humano|Finn the Human
+Jake el perro|Jake the Dog
+Dulce Princesa|Princess Bubblegum
+Marceline|Marceline the Vampire Queen
+Rey Helado|Ice King
+BMO|BMO
+
+@en
+Mordecai|Mordecai (Regular Show)
+Rigby|Rigby (Regular Show)
+Benson|Benson (character)
+Skips|Skips (character)
+
+@en
+Gumball|Gumball Watterson
+Darwin|Darwin Watterson
+Anais|Anais Watterson
+
+@en
+Garnet|Garnet (Steven Universe)
+Amethyst|Amethyst (Steven Universe)
+Pearl|Pearl (Steven Universe)
+
+@en
+Phineas|Phineas Flynn
+Perry el ornitorrinco|Perry the Platypus
+Dr. Doofenshmirtz|Heinz Doofenshmirtz
+Candace|Candace Flynn
+
+@en
+Aang|Aang
+Katara|Katara (Avatar: The Last Airbender)
+Zuko|Zuko
+Toph|Toph Beifong
+Sokka|Sokka
+Korra|Korra
+
+@en
+Princesa Carolyn|Princess Carolyn
+Todd Chavez|Todd Chavez
+
+@en
+Bender|Bender Bending Rodríguez
+Fry|Philip J. Fry
+Leela|Turanga Leela
+Doctor Zoidberg|John A. Zoidberg
+
+@en
+Mickey Mouse|Mickey Mouse
+Minnie Mouse|Minnie Mouse
+Pato Donald|Donald Duck
+Goofy|Goofy
+Pluto|Pluto (Disney)
+Woody|Sheriff Woody
+Buzz Lightyear|Buzz Lightyear
+Jessie|Jessie (Toy Story)
+Rayo McQueen|Lightning McQueen
+Mate|Mater
+Nemo|Nemo (Finding Nemo)
+Dory|Dory (Finding Nemo)
+Mike Wazowski|Mike Wazowski
+Sulley|James P. Sullivan
+Boo|Boo (Monsters, Inc.)
+WALL-E|WALL-E
+Remy|Remy (Ratatouille)
+Carl Fredricksen|Carl Fredricksen
+Russell|Russell (character)
+Mr. Increíble|Bob Parr
+Elastigirl|Helen Parr
+Alegría|Joy (Inside Out)
+Tristeza|Sadness (Inside Out)
+Furia|Anger (Inside Out)
+Ansiedad|Anxiety (Inside Out)
+Elsa|Elsa (Frozen)
+Anna|Anna (Frozen)
+Olaf|Olaf (Frozen)
+Rapunzel|Rapunzel (Tangled)
+Flynn Rider|Flynn Rider
+Moana|Moana (character)
+Maui|Maui (Moana)
+Mirabel|Mirabel Madrigal
+Simba|Simba
+Scar|Scar (The Lion King)
+Timón|Timon (The Lion King)
+Pumbaa|Pumbaa
+Aladdín|Aladdin (Disney character)
+Jasmine|Jasmine (Aladdin)
+Genio|Genie (Disney)
+Ariel|Ariel (The Little Mermaid)
+Úrsula|Ursula (The Little Mermaid)
+Bella|Belle (Beauty and the Beast)
+Cenicienta|Cinderella (Disney character)
+Blancanieves|Snow White (Disney character)
+Mulan|Mulan (Disney character)
+Mushu|Mushu (Mulan)
+Pocahontas|Pocahontas (character)
+Hércules|Hercules (1997 film)
+Tarzán|Tarzan (1999 film)
+Stitch|Stitch (Lilo & Stitch)
+Lilo|Lilo Pelekai
+Pinocho|Pinocchio (1940 film)
+Dumbo|Dumbo
+Bambi|Bambi
+Maléfica|Maleficent
+Cruella|Cruella De Vil
+Judy Hopps|Judy Hopps
+Nick Wilde|Nick Wilde
+Ralph el demoledor|Wreck-It Ralph
+Vanellope|Vanellope von Schweetz
+Miguel|Miguel Rivera
+Jack Skellington|Jack Skellington
+
+@en
+Shrek|Shrek
+Burro|Donkey (Shrek)
+Fiona|Princess Fiona
+Lord Farquaad|Lord Farquaad
+
+@en
+Gru|Felonius Gru
+Minions|Minions
+Agnes|Agnes Gru
+Vector|Vector (character)
+
+@en
+Po|Po (Kung Fu Panda)
+
+@en
+Alex|Alex (Madagascar)
+Marty|Marty (Madagascar)
+Rey Julien|King Julien XIII
+Skipper|Skipper (Madagascar)
+
+@en
+Chimuelo|Toothless
+Hipo|Hiccup Horrendous Haddock III
+
+@en
+Manny|Manny (Ice Age)
+Sid|Sid (Ice Age)
+Diego|Diego (Ice Age)
+Scrat|Scrat
+
+#Clásicos animados
+@en
+Bugs Bunny
+Daffy Duck
+Porky Pig
+Tweety
+Sylvester the Cat
+Wile E. Coyote and the Road Runner
+Tom and Jerry
+Shaggy Rogers
+Fred Flintstone
+Yogi Bear
+Popeye
+Betty Boop
+Garfield
+Snoopy
+Pink Panther (character)
+The Powerpuff Girls
+Ed, Edd n Eddy
+Samurai Jack
+Peppa Pig
+Bluey (2018 TV series)
+Pocoyo
+Hello Kitty
+Doraemon (character)
+Crayon Shin-chan
+Heidi, Girl of the Alps
+He-Man
+Optimus Prime
+Teenage Mutant Ninja Turtles
+Woody Woodpecker
+
+#Superhéroes y cómics
+@en
+Spider-Man
+Iron Man
+Captain America
+Thor (Marvel Comics)
+Hulk
+Black Widow (Natasha Romanova)
+Hawkeye (Clint Barton)
+Black Panther (character)
+Doctor Strange
+Scarlet Witch
+Vision (Marvel Comics)
+Loki (Marvel Comics)
+Thanos
+Deadpool
+Wolverine (character)
+Magneto (Marvel Comics)
+Professor X
+Storm (Marvel Comics)
+Venom (character)
+Green Goblin
+Doctor Octopus
+Ant-Man (Scott Lang)
+Carol Danvers
+Star-Lord
+Groot
+Rocket Raccoon
+Gamora
+Daredevil (Marvel Comics character)
+Punisher
+Ghost Rider
+Silver Surfer
+Miles Morales
+Spider-Gwen
+Batman
+Superman
+Wonder Woman
+The Flash
+Aquaman
+Green Lantern
+Robin (character)
+Nightwing
+Batgirl
+Joker (character)
+Harley Quinn
+Catwoman
+Penguin (character)
+Riddler
+Two-Face
+Bane (DC Comics)
+Poison Ivy (character)
+Lex Luthor
+Supergirl
+Captain Marvel (DC Comics)
+Cyborg (DC Comics)
+Raven (DC Comics)
+Starfire (Teen Titans)
+Beast Boy
+Peacemaker (character)
+Homelander
+Billy Butcher
+Invincible (character)
+Omni-Man
+Spawn (character)
+Hellboy
+
+#Películas y series
+@en
+Darth Vader
+Luke Skywalker
+Princess Leia
+Han Solo
+Yoda
+Chewbacca
+R2-D2
+C-3PO
+Obi-Wan Kenobi
+Darth Maul
+Palpatine
+Grogu
+The Mandalorian (character)
+Ahsoka Tano
+Kylo Ren
+Stormtrooper (Star Wars)
+Harry Potter (character)
+Hermione Granger
+Ron Weasley
+Albus Dumbledore
+Severus Snape
+Lord Voldemort
+Draco Malfoy
+Rubeus Hagrid
+Dobby (Harry Potter)
+Frodo Baggins
+Gollum
+Legolas
+Jack Sparrow
+Indiana Jones (character)
+Rocky Balboa
+John Rambo
+Terminator (character)
+RoboCop (character)
+Predator (fictional species)
+Xenomorph
+E.T. the Extra-Terrestrial (character)
+Marty McFly
+Emmett Brown
+Forrest Gump (character)
+John Wick (character)
+Neo (The Matrix)
+Hannibal Lecter
+Freddy Krueger
+Jason Voorhees
+Michael Myers (Halloween)
+Ghostface (identity)
+Chucky (character)
+It (character)
+Leatherface
+Pinhead (Hellraiser)
+Billy the Puppet
+Annabelle (doll)
+The Nun (2018 film)
+Art the Clown
+M3GAN
+Godzilla
+King Kong
+Gremlins
+Edward Scissorhands
+Beetlejuice (character)
+Wednesday Addams
+Mary Poppins (character)
+Grinch
+Mr. Bean (character)
+Austin Powers (character)
+Ace Ventura
+Tyler Durden
+Vito Corleone
+Tony Montana
+Walter White (Breaking Bad)
+Jesse Pinkman
+Saul Goodman
+Gus Fring
+Tony Soprano
+Thomas Shelby
+Dexter Morgan
+Gregory House
+Michael Scott (The Office)
+Dwight Schrute
+Sheldon Cooper
+Barney Stinson
+Joey Tribbiani
+Chandler Bing
+Daenerys Targaryen
+Jon Snow (character)
+Tyrion Lannister
+Eleven (Stranger Things)
+Seong Gi-hun
+Joel (The Last of Us)
+Mr. T
+The Doctor (Doctor Who)
+Spock
+El Chapulín Colorado
+Don Ramón
+Quico
+La Chilindrina
+
+@es
+Violetta (serie de televisión)|Violetta (serie de televisión)
+Los simuladores
+
+#Videojuegos
+@en
+Mario
+Luigi
+Princess Peach
+Princess Daisy
+Bowser
+Toad (Nintendo)
+Yoshi
+Wario
+Waluigi
+Donkey Kong (character)
+Link (The Legend of Zelda)
+Princess Zelda
+Ganon
+Kirby (character)
+Samus Aran
+Fox McCloud
+Sonic the Hedgehog (character)
+Tails (Sonic the Hedgehog)
+Knuckles the Echidna
+Shadow the Hedgehog
+Amy Rose
+Doctor Eggman
+Pac-Man (character)
+Mega Man (character)
+Crash Bandicoot (character)
+Lara Croft
+Kratos (God of War)
+Master Chief (Halo)
+Solid Snake
+Nathan Drake
+Ellie (The Last of Us)
+Arthur Morgan
+John Marston
+Carl Johnson (Grand Theft Auto)
+Trevor Philips
+Niko Bellic
+Geralt of Rivia
+Ezio Auditore
+Leon S. Kennedy
+Jill Valentine
+Ada Wong
+Cloud Strife
+Tifa Lockhart
+Ryu (Street Fighter)
+Ken Masters
+Chun-Li
+Scorpion (Mortal Kombat)
+Sub-Zero (Mortal Kombat)
+Steve (Minecraft)
+Creeper (Minecraft)
+Cuphead
+Sans (Undertale)
+Hollow Knight
+Among Us
+Jinx (League of Legends)
+Tracer (Overwatch)
+Red (Pokémon)
+Agent 47
+Duke Nukem
+Big Daddy (BioShock)
+GLaDOS
+Gordon Freeman
+2B (Nier: Automata)
+Aloy
+Poppy Playtime
+
+#Anime
+@anilist
+Goku|Son Goku
+Vegeta|Vegeta
+Gohan|2093|anilist
+Piccolo|Piccolo
+Trunks|Trunks
+Krilin|Krillin
+Bulma|Bulma
+Freezer|Frieza
+Cell|Perfect Cell
+Majin Buu|Majin Buu
+Maestro Roshi|Master Roshi
+Androide 18|Android 18
+Bills|Beerus
+
+@anilist
+Naruto|Naruto Uzumaki
+Sasuke|Sasuke Uchiha
+Sakura|Sakura Haruno
+Kakashi|Kakashi Hatake
+Itachi|Itachi Uchiha
+Hinata|Hinata Hyūga
+Gaara|Gaara
+Jiraiya|Jiraiya
+Madara|Madara Uchiha
+Rock Lee|Rock Lee
+
+@anilist
+Luffy|Monkey D. Luffy
+Zoro|Roronoa Zoro
+Nami|723|anilist
+Sanji|Sanji
+Chopper|Tony Tony Chopper
+Ace|Portgas D. Ace
+Shanks|Shanks
+Nico Robin|Nico Robin
+
+@anilist
+Eren|Eren Yeager
+Mikasa|Mikasa Ackerman
+Levi|Levi
+
+@anilist
+Tanjiro|Tanjiro Kamado
+Nezuko|Nezuko Kamado
+Zenitsu|Zenitsu Agatsuma
+Inosuke|Inosuke Hashibira
+
+@anilist
+Gojo|Satoru Gojo
+Itadori|Yuji Itadori
+Sukuna|Ryoumen Sukuna
+
+@anilist
+Light Yagami|Light Yagami
+L|L Lawliet
+Ryuk|75|anilist
+
+@anilist
+Deku|Izuku Midoriya
+Bakugo|Katsuki Bakugo
+All Might|All Might
+
+@anilist
+Denji|Denji
+Makima|Makima
+Power|Power
+
+@anilist
+Saitama|Saitama
+Genos|Genos
+
+@en
+Sailor Moon (character)
+Spike Spiegel
+Edward Elric
+My Neighbor Totoro
+Spirited Away
+Astro Boy (character)
+Inuyasha (character)
+Pegasus Seiya
+
+#Pokémon
+@poke
+Pikachu|25
+Charizard|6
+Bulbasaur|1
+Charmander|4
+Squirtle|7
+Jigglypuff|39
+Meowth|52
+Psyduck|54
+Gengar|94
+Snorlax|143
+Mewtwo|150
+Mew|151
+Eevee|133
+Magikarp|129
+Gyarados|130
+Ditto|132
+Lucario|448
+Greninja|658
+Togepi|175
+Lugia|249
+Umbreon|197
+Sylveon|700
+Mimikyu|778
+Slowpoke|79
+Machamp|68
+Onix|95
+Cubone|104
+Lapras|131
+Dragonite|149
+Rayquaza|384
+
+#Memes
+@flip
+Drake diciendo que sí|Drake Hotline Bling
+Novio distraído|Distracted Boyfriend
+Mujer gritándole al gato|Woman Yelling At Cat
+Bob Esponja burlón|Mocking Spongebob
+Perrito en llamas|This Is Fine
+Gato Smudge|Smudge the cat
+
+@en
+Grumpy Cat
+Doge (meme)
+Hide the Pain Harold|András Arató
+Disaster Girl
+Nyan Cat
+Keyboard Cat
+Bad Luck Brian
+Success Kid
+Overly Attached Girlfriend
+Pepe the Frog
+Wojak
+Trollface
+Rick Astley
+Salt Bae|Nusret Gökçe
+Chill Guy
+Moo Deng
+Shrek (character)
+Kabosu (dog)
+Dramatic Chipmunk
+Harambe
+Pesto (penguin)
+Numa Numa
+Gigachad
+Italian brainrot

@@ -1,0 +1,384 @@
+#Música
+@dz
+Taylor Swift
+Bad Bunny
+Shakira
+Billie Eilish|Billie Eilish|en
+The Weeknd
+Ariana Grande|Ariana Grande|en
+Justin Bieber
+Selena Gomez
+Dua Lipa
+Olivia Rodrigo
+Sabrina Carpenter
+Chappell Roan
+Harry Styles
+ZAYN
+Niall Horan
+Louis Tomlinson
+Liam Payne
+Ed Sheeran
+Bruno Mars
+Lady Gaga
+Beyoncé
+Rihanna
+Katy Perry
+Miley Cyrus
+Britney Spears
+Christina Aguilera
+Madonna
+Michael Jackson
+Queen
+Elvis Presley
+John Lennon
+Paul McCartney
+The Beatles
+David Bowie
+Elton John
+Nirvana
+Foo Fighters
+Guns N' Roses
+Ozzy Osbourne
+The Rolling Stones
+AC/DC
+Metallica
+Bob Marley
+Amy Winehouse
+Adele
+Sia|Sia|en
+Lorde
+Lana Del Rey
+Halsey
+Doja Cat
+SZA
+Nicki Minaj
+Cardi B
+Megan Thee Stallion
+Ice Spice
+Travis Scott
+Kanye West|Kanye West|en
+Drake|Drake (musician)|en
+Kendrick Lamar
+Eminem
+Snoop Dogg
+50 Cent
+JAY-Z
+Post Malone
+XXXTENTACION
+Juice WRLD
+Lil Nas X
+Tyler, The Creator
+Frank Ocean
+Playboi Carti
+21 Savage
+Pharrell Williams
+Shawn Mendes
+Charlie Puth
+Camila Cabello
+Demi Lovato
+Jonas Brothers
+One Direction
+Avril Lavigne
+Gwen Stefani
+Jennifer Lopez
+Pitbull
+Daddy Yankee
+Don Omar
+Wisin & Yandel
+J Balvin
+Maluma|Maluma|en
+KAROL G|Karol G|en
+Feid
+Rauw Alejandro
+Ozuna
+Anuel AA
+Myke Towers
+Young Miko
+Peso Pluma
+ROSALÍA
+C. Tangana
+Quevedo
+Enrique Iglesias
+Ricky Martin
+Luis Miguel
+Juan Gabriel
+Selena
+Thalia
+Paulina Rubio
+Anahi
+RBD
+Romeo Santos
+Prince Royce
+Marc Anthony
+Juanes
+Carlos Vives
+Maná
+Calle 13
+Residente
+Mon Laferte
+Jung Kook
+Jimin|Jimin|en
+V
+JENNIE
+LISA
+ROSÉ
+JISOO
+BTS
+BLACKPINK
+Skrillex
+David Guetta
+Avicii
+Marshmello
+Daft Punk
+Gorillaz
+Coldplay
+Green Day
+My Chemical Romance
+Paramore
+Arctic Monkeys
+Måneskin
+Benson Boone
+Tate McRae
+Gracie Abrams
+Charli xcx
+Troye Sivan
+Melanie Martinez
+Conan Gray
+Mitski
+Steve Lacy
+
+#Actores
+@en
+Leonardo DiCaprio
+Brad Pitt
+Angelina Jolie
+Johnny Depp
+Tom Cruise
+Tom Hanks
+Keanu Reeves
+Robert Downey Jr.
+Chris Evans (actor)
+Chris Hemsworth
+Scarlett Johansson
+Tom Holland
+Zendaya
+Timothée Chalamet
+Florence Pugh
+Margot Robbie
+Ryan Gosling
+Ryan Reynolds
+Hugh Jackman
+Dwayne Johnson
+Vin Diesel
+Jason Statham
+Adam Sandler
+Jim Carrey
+Will Ferrell
+Will Smith
+Ben Stiller
+Owen Wilson
+Jack Black
+Eddie Murphy
+Samuel L. Jackson
+Morgan Freeman
+Denzel Washington
+Al Pacino
+Robert De Niro
+Joaquin Phoenix
+Heath Ledger
+Christian Bale
+Matt Damon
+Ben Affleck
+Jennifer Aniston
+Jennifer Lawrence
+Emma Watson
+Emma Stone
+Anne Hathaway
+Natalie Portman
+Sandra Bullock
+Julia Roberts
+Meryl Streep
+Nicole Kidman
+Charlize Theron
+Megan Fox
+Sydney Sweeney
+Jenna Ortega
+Millie Bobby Brown
+Sadie Sink
+Finn Wolfhard
+Noah Schnapp
+Pedro Pascal
+Bella Ramsey
+Jacob Elordi
+Austin Butler
+Glen Powell
+Paul Mescal
+Andrew Garfield
+Tobey Maguire
+Robert Pattinson
+Kristen Stewart
+Daniel Radcliffe
+Rupert Grint
+Tom Felton
+Elijah Wood
+Orlando Bloom
+Viggo Mortensen
+Ian McKellen
+Harrison Ford
+Mark Hamill
+Carrie Fisher
+Sylvester Stallone
+Arnold Schwarzenegger
+Bruce Willis
+Jackie Chan
+Bruce Lee
+Chuck Norris
+Nicolas Cage
+John Travolta
+Uma Thurman
+Cameron Diaz
+Drew Barrymore
+Lindsay Lohan
+Hilary Duff
+Zac Efron
+Vanessa Hudgens
+Ashley Tisdale
+Dylan Sprouse
+Cole Sprouse
+Henry Cavill
+Gal Gadot
+Jason Momoa
+Benedict Cumberbatch
+Cillian Murphy
+Bryan Cranston
+Aaron Paul
+Bob Odenkirk
+Steve Carell
+Matthew Perry
+Courteney Cox
+Lisa Kudrow
+Matt LeBlanc
+David Schwimmer
+Neil Patrick Harris
+Jim Parsons
+Sofía Vergara
+Danny DeVito
+Rowan Atkinson
+Charlie Chaplin
+Marilyn Monroe
+Ana de Armas
+Antonio Banderas
+Penélope Cruz
+Javier Bardem
+Salma Hayek
+Gael García Bernal
+Eugenio Derbez
+Úrsula Corberó
+Álvaro Morte
+Ester Expósito
+Arón Piper
+Mario Casas
+Elle Fanning
+Maya Hawke
+Joe Keery
+Hailee Steinfeld
+Kylie Jenner
+Kim Kardashian
+Paris Hilton
+Kendall Jenner
+
+#Deportes
+@en
+Cristiano Ronaldo
+Neymar
+Kylian Mbappé
+Erling Haaland
+Lamine Yamal
+Vinícius Júnior
+Ronaldinho
+Ronaldo (Brazilian footballer)
+Pelé
+Zinedine Zidane
+David Beckham
+Luis Suárez
+Robert Lewandowski
+Mohamed Salah
+Zlatan Ibrahimović
+Sergio Ramos
+Gerard Piqué
+Andrés Iniesta
+Iker Casillas
+Jude Bellingham
+Michael Jordan
+LeBron James
+Stephen Curry
+Kobe Bryant
+Shaquille O'Neal
+Roger Federer
+Rafael Nadal
+Novak Djokovic
+Carlos Alcaraz
+Serena Williams
+Usain Bolt
+Michael Phelps
+Simone Biles
+Mike Tyson
+Muhammad Ali
+Conor McGregor
+Lewis Hamilton
+Max Verstappen
+Michael Schumacher
+Ayrton Senna
+Tiger Woods
+Tony Hawk
+John Cena
+The Undertaker
+Rey Mysterio
+
+#Internet y creadores
+@en
+MrBeast
+PewDiePie
+IShowSpeed
+Kai Cenat
+Ninja (gamer)
+Pokimane
+Khaby Lame
+Charli D'Amelio
+Addison Rae
+Logan Paul
+Jake Paul
+KSI
+Markiplier
+Jacksepticeye
+Emma Chamberlain
+Andrew Tate
+Hasan Piker
+XQc
+Luisito Comunica
+Juanpa Zurita
+Elon Musk
+Mark Zuckerberg
+Bill Gates
+Steve Jobs
+Jeff Bezos
+Sam Altman
+Donald Trump
+Barack Obama
+Vladimir Putin
+Kim Jong Un
+Elizabeth II
+Albert Einstein
+
+@tw
+Ibai|Ibai Llanos|es
+Rubius|ElRubius|es
+AuronPlay|auronplay
+TheGrefg|thegrefg
+Juan Guarnizo|juansguarnizo
+Quackity|quackity
+Illojuan|illojuan
+ElMariana|elmariana
+Cristinini|cristinini
+Nate Gentile|nategentile7
+DjMaRiiO|djmariio

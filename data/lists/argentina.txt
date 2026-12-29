@@ -1,0 +1,307 @@
+#Fútbol argentino
+@en
+Lionel Messi
+Diego Maradona
+Ángel Di María
+Emiliano Martínez
+Julián Álvarez
+Enzo Fernández
+Alexis Mac Allister
+Rodrigo De Paul
+Paulo Dybala
+Lautaro Martínez
+Cristian Romero
+Nicolás Otamendi
+Leandro Paredes
+Nahuel Molina
+Nicolás Tagliafico
+Alejandro Garnacho
+Lisandro Martínez
+Gonzalo Montiel
+Lionel Scaloni
+Sergio Agüero
+Carlos Tevez
+Juan Román Riquelme
+Gonzalo Higuaín
+Javier Mascherano
+Martín Palermo
+Gabriel Batistuta
+Claudio Caniggia
+Juan Sebastián Verón
+Pablo Aimar
+Ezequiel Lavezzi
+Marcos Rojo
+Franco Armani
+Thiago Almada
+Franco Mastantuono
+Claudio Echeverri
+Nico Paz
+Giovani Lo Celso
+Exequiel Palacios
+Germán Pezzella
+Marcelo Gallardo
+Carlos Bilardo
+César Luis Menotti
+Marcelo Bielsa
+Diego Simeone
+Mauro Icardi
+Darío Benedetto
+Edinson Cavani
+Sergio Romero
+Javier Zanetti
+Hernán Crespo
+Ariel Ortega
+Enzo Francescoli
+Claudio Tapia
+
+#Deportes argentinos
+@en
+Manu Ginóbili
+Luis Scola
+Facundo Campazzo
+Juan Martín del Potro
+Gabriela Sabatini
+David Nalbandian
+Diego Schwartzman
+Guillermo Vilas
+Franco Colapinto
+Juan Manuel Fangio
+Luciana Aymar
+Paula Pareto
+Sergio Martínez (boxer)
+Marcos Maidana
+Carlos Monzón
+Adolfo Cambiaso
+Sebastián Báez
+Francisco Cerúndolo
+Agustín Canapino
+
+#Música argentina
+@dz
+Duki
+Bizarrap
+Nicki Nicole
+María Becerra
+Trueno
+Wos
+Lali
+TINI
+Emilia
+Cazzu
+Khea
+Milo j
+L-Gante
+Paulo Londra
+Dillom
+YSY A
+Neo Pistea
+Rusherking
+Tiago PZK
+FMK
+Lit Killah
+Nathy Peluso
+CA7RIEL & Paco Amoroso
+Luck Ra
+La Joaqui
+Callejero Fino
+Saramalacara
+Louta
+Conociendo Rusia
+Andrés Calamaro
+Charly García|Charly García|en
+Gustavo Cerati
+Luis Alberto Spinetta
+Fito Páez
+Indio Solari
+Skay Beilinson
+Ricardo Mollo
+Chano
+Miranda!
+Babasónicos
+Soda Stereo
+Los Fabulosos Cadillacs
+La Renga
+Los Piojos
+Callejeros
+Airbag
+Ciro y los Persas
+Pity Alvarez|Pity Álvarez|en
+Pappo
+Gilda
+Rodrigo
+La Mona Jiménez
+Damas Gratis
+Ke Personajes
+La Konga
+Los Palmeras
+Karina
+Ulises Bueno
+Abel Pintos
+Luciano Pereyra
+Chaqueño Palavecino
+Mercedes Sosa
+Dante Spinetta
+Illya Kuryaki & The Valderramas
+Los Auténticos Decadentes
+Kapanga
+El Kuelgue
+Bandalos Chinos
+Usted Señalemelo
+El Mató A Un Policia Motorizado
+Zoe Gotusso
+Marilina Bertoldi
+Vicentico
+Hilda Lizarazu
+Fabiana Cantilo
+Ratones Paranoicos
+Sumo
+Patricio Rey y sus Redonditos de Ricota
+Attaque 77
+2 Minutos
+Catupecu Machu
+Los Pericos
+BM
+Seven Kayne
+Standly
+Ecko
+Bhavi
+Cardellino
+Nicki Nicole
+Yami Safdie
+Juliana Gattas
+Peces Raros
+
+#Actores y tele argentina
+@en
+Ricardo Darín
+Guillermo Francella
+China Suárez|Eugenia Suárez
+Wanda Nara
+Natalia Oreiro
+Peter Lanzani
+Chino Darín
+Adrián Suar
+Diego Peretti
+Leonardo Sbaraglia
+Érica Rivas
+Oscar Martínez|Oscar Martínez (actor)
+Julieta Díaz
+Mercedes Morán
+Cecilia Roth
+Luis Brandoni
+Rodrigo de la Serna
+Esteban Lamothe
+Nicolás Vázquez
+Gimena Accardi
+Benjamín Vicuña
+Pampita|Carolina Ardohain
+Susana Giménez
+Marcelo Tinelli
+Guido Kaczka
+Santiago del Moro
+Verónica Lozano
+Lizy Tagliani
+Florencia Peña
+Moria Casán
+Jorge Rial
+Ángel de Brito
+Yanina Latorre
+Mariana Fabbiani
+Alejandro Fantino
+Mario Pergolini
+Andy Kusnetzoff
+Diego Capusotto
+Fernando Peña
+Alberto Olmedo
+Martín Bossi
+Roberto Moldavsky
+Martín Campilongo
+Anya Taylor-Joy
+Griselda Siciliani
+Carla Peterson
+Valentina Zenere
+Candelaria Molfese
+Ricardo Fort
+Zaira Nara
+Charlotte Caniggia
+Jimena Barón
+Ángela Torres
+Oriana Sabatini
+Alfredo Casero
+Mex Urtizberea
+
+#Política argentina
+@en
+Javier Milei
+Cristina Fernández de Kirchner
+Mauricio Macri
+Alberto Fernández
+Néstor Kirchner
+Carlos Menem
+Axel Kicillof
+Patricia Bullrich
+Sergio Massa
+Victoria Villarruel
+Horacio Rodríguez Larreta
+Manuel Adorni
+Juan Perón
+Eva Perón
+José de San Martín
+Manuel Belgrano
+Che Guevara
+Pope Francis
+
+#Internet argentino
+@tw
+Coscu|coscu
+Davo Xeneize|davooxeneizeee
+La Cobra|lacobraaa
+Spreen|elspreen
+Luquitas Rodríguez|luquitarodriguez
+Momo|momo
+Robleis|robleis
+Brunenger|brunenger
+Zeko|zeko
+Frankkaster|frankkaster
+Goncho|goncho
+Coker|coker
+Markito Navaja|markitonavaja
+Mernuel|mernuel
+Luzu TV|luzutv
+Olga|olgaenvivo_
+Gaspi|gaspi
+Grego Rosello|gregorossello
+Nati Jota|natijota
+Ari Gameplays|arigameplays
+
+@en
+Nico Occhiato
+Migue Granados
+Homero Pettinato
+Flor Jazmín Peña
+Santiago Maratea
+Julián Serrano
+Lyna Vallejos
+Kevsho
+Germán Garmendia
+Paulina Cocina
+Damián Kuc
+
+#Ficción argentina
+@es
+Mafalda
+El Eternauta
+Patoruzú
+Gaturro
+Isidoro Cañones
+Clemente|Clemente (historieta)
+Inodoro Pereyra
+Boogie, el aceitoso
+Cybersix
+Zamba|La asombrosa excursión de Zamba
+Anteojito
+Hijitus
+Larguirucho
+Diego Topa
+Laura Franco
+Carlitos Balá

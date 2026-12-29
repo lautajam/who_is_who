@@ -1,0 +1,23 @@
+{
+  "name": "quien-es-quien",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "fotos": "node scripts/fetch-images.mjs",
+    "test": "node scripts/test-game.mjs"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

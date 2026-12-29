@@ -1,0 +1,92 @@
+dz	Illya Kuryaki & The Valderramas	Illya Kuryaki & The Valderramas
+en	Santiago del Moro	Santiago del Moro
+en	Ángel de Brito	Ángel de Brito
+tw	Davo Xeneize	davooxeneizeee
+tw	Coker	coker
+tw	Luzu TV	luzutv
+tw	Olga	olgaenvivo_
+tw	Nati Jota	natijota
+en	Nico Occhiato	Nico Occhiato
+en	Homero Pettinato	Homero Pettinato
+en	Santiago Maratea	Santiago Maratea
+en	Paulina Cocina	Paulina Cocina
+en	Damián Kuc	Damián Kuc
+es	Clemente	Clemente (historieta)
+es	Inodoro Pereyra	Inodoro Pereyra
+es	Anteojito	Anteojito
+es	Larguirucho	Larguirucho
+es	Laura Franco	Laura Franco
+en	Luis Suárez	Luis Suárez
+en	Otto	Otto Mann
+en	Lenny	Lenny Leonard
+en	Carl	Carl Carlson
+en	Calamardo	Squidward Tentacles
+en	Gary el caracol	Gary the Snail
+en	Towelie	Towelie
+en	Summer	Summer Smith
+en	Beth	Beth Smith
+en	Jerry	Jerry Smith
+en	Soos	Soos Ramirez
+en	Wendy	Wendy Corduroy
+en	BMO	BMO
+en	Mordecai	Mordecai (Regular Show)
+en	Rigby	Rigby (Regular Show)
+en	Benson	Benson (character)
+en	Skips	Skips (character)
+en	Darwin	Darwin Watterson
+en	Anais	Anais Watterson
+en	Candace	Candace Flynn
+en	Princesa Carolyn	Princess Carolyn
+en	Todd Chavez	Todd Chavez
+en	Mate	Mater
+en	Nemo	Nemo (Finding Nemo)
+en	Sulley	James P. Sullivan
+en	Boo	Boo (Monsters, Inc.)
+en	Remy	Remy (Ratatouille)
+en	Russell	Russell (character)
+en	Tristeza	Sadness (Inside Out)
+en	Furia	Anger (Inside Out)
+en	Bella	Belle (Beauty and the Beast)
+en	Mulan	Mulan (Disney character)
+en	Pocahontas	Pocahontas (character)
+en	Lilo	Lilo Pelekai
+en	Judy Hopps	Judy Hopps
+en	Nick Wilde	Nick Wilde
+en	Vanellope	Vanellope von Schweetz
+en	Miguel	Miguel Rivera
+en	Lord Farquaad	Lord Farquaad
+en	Minions	Minions
+en	Agnes	Agnes Gru
+en	Vector	Vector (character)
+en	Alex	Alex (Madagascar)
+en	Marty	Marty (Madagascar)
+en	Rey Julien	King Julien XIII
+en	Skipper	Skipper (Madagascar)
+en	Chimuelo	Toothless
+en	Hipo	Hiccup Horrendous Haddock III
+en	Manny	Manny (Ice Age)
+en	Sid	Sid (Ice Age)
+en	Diego	Diego (Ice Age)
+en	Tom and Jerry	Tom and Jerry
+en	The Powerpuff Girls	The Powerpuff Girls
+en	Ed, Edd n Eddy	Ed, Edd n Eddy
+en	Samurai Jack	Samurai Jack
+en	Pocoyo	Pocoyo
+en	Heidi, Girl of the Alps	Heidi, Girl of the Alps
+en	C-3PO	C-3PO
+en	Dobby	Dobby (Harry Potter)
+en	Terminator	Terminator (character)
+en	E.T. the Extra-Terrestrial	E.T. the Extra-Terrestrial (character)
+en	Ghostface	Ghostface (identity)
+en	Beetlejuice	Beetlejuice (character)
+en	Thomas Shelby	Thomas Shelby
+es	Violetta	Violetta (serie de televisión)
+en	Arthur Morgan	Arthur Morgan
+en	Red	Red (Pokémon)
+en	Duke Nukem	Duke Nukem
+anilist	Cell	Perfect Cell
+anilist	Hinata	Hinata Hyūga
+anilist	Tanjiro	Tanjiro Kamado
+anilist	Itadori	Yuji Itadori
+flip	Gato Smudge	Smudge the cat
+en	Gigachad	Gigachad
