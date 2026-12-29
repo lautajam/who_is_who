@@ -298,7 +298,6 @@ function Picking({ state, send, busy }) {
   }
   return (
     <>
-      <ModeSelector value={state.mode} onChange={(mode) => send({ action: 'mode', mode })} />
       {state.rivalReady && <p className="notice">{state.rival} ya eligió. ¡Te toca!</p>}
       <Picker
         key={state.mode}
