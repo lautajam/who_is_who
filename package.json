@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "fotos": "node scripts/fetch-images.mjs",
-    "test": "node scripts/test-game.mjs"
+    "test": "node scripts/test-game.mjs",
+    "deploy": "node scripts/build-cloudflare.mjs && wrangler deploy"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",
@@ -18,6 +19,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "wrangler": "^4.177.0"
   }
 }

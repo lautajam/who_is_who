@@ -19,6 +19,15 @@ Abrí http://localhost:3000 en dos pestañas. Acá no hace falta base de datos.
 
 Sin el paso 2 la app carga, pero al crear una sala avisa que falta la base.
 
+## Subirlo a Cloudflare
+
+```bash
+npx wrangler login   # una sola vez
+npm run deploy
+```
+
+No hace falta crear ninguna base: las salas viven en un Durable Object (`worker/index.js`).
+
 ## Agregar o cambiar personajes
 
 Editá los archivos de `data/lists/` y corré `npm run fotos`.

@@ -1,0 +1,8 @@
+{
+  "name": "quien-es-quien",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "out", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "SALAS", "class_name": "Salas" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Salas"] }]
+}
