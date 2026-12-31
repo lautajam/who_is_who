@@ -9,7 +9,7 @@ const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerC
 const CATEGORIES = ['Todos', ...new Set(CHARACTERS.map((c) => c.category))];
 
 // Con "taken" se arma una lista: los ya elegidos quedan marcados y la ventana se cierra al elegir.
-export default function Picker({ title, onPick, busy, taken, action = 'Elegir', withRandom = true }) {
+export default function Picker({ title, onPick, busy, taken, action = 'Elegir', withRandom = true, onWildcard, onReject }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(CATEGORIES[0]);
   const [limit, setLimit] = useState(PAGE);
@@ -77,6 +77,16 @@ export default function Picker({ title, onPick, busy, taken, action = 'Elegir', 
         ))}
         {!results.length && <p className="hint">No hay nadie con ese nombre.</p>}
       </div>
+      {!results.length && onWildcard && query.trim() && (
+        <button type="button" className="btn" disabled={busy} onClick={() => onWildcard(query.trim().slice(0, 40))}>
+          🃏 Agregar “{query.trim().slice(0, 40)}” como comodín
+        </button>
+      )}
+      {!results.length && onWildcard && onReject && query.trim() && (
+        <button type="button" className="btn no" disabled={busy} onClick={() => onReject('~' + query.trim().slice(0, 40))}>
+          ❌ “{query.trim().slice(0, 40)}” no entra
+        </button>
+      )}
       {results.length > limit && (
         <button type="button" className="btn ghost" onClick={() => setLimit((n) => n + PAGE)}>
           Ver más ({results.length - limit})
@@ -115,6 +125,19 @@ export default function Picker({ title, onPick, busy, taken, action = 'Elegir', 
                   >
                     {taken?.includes(selected.id) ? 'Ya está en tu lista' : action}
                   </button>
+                  {onReject && !taken?.includes(selected.id) && (
+                    <button
+                      type="button"
+                      className="btn big no"
+                      disabled={busy}
+                      onClick={() => {
+                        onReject(selected.id);
+                        setSelected(null);
+                      }}
+                    >
+                      ❌ No entra
+                    </button>
+                  )}
                   <div className="row">
                     {withRandom && (
                       <button type="button" className="btn pink" onClick={random}>

@@ -92,6 +92,17 @@ assert.throws(() => createRoom('ABCD', '   '), /nombre/);
   assert.deepEqual(view(room, a.token).myList, [x]);
   assert.deepEqual(view(room, b.token).rivalList, [x]);
   assert.throws(() => act(room, a.token, { action: 'add', id: 'nadie' }), /no existe/);
+  act(room, a.token, { action: 'add', id: '~  Anya   Forger ' });
+  act(room, a.token, { action: 'add', id: '~anya forger' });
+  assert.deepEqual(view(room, b.token).rivalList, [x, '~anya forger'], 'el comodín no se repite');
+  act(room, a.token, { action: 'remove', id: '~anya forger' });
+  assert.deepEqual(view(room, a.token).myList, [x]);
+  assert.throws(() => act(room, a.token, { action: 'add', id: '~   ' }), /nombre/);
+  act(room, a.token, { action: 'add', id: y, fits: false });
+  assert.deepEqual(view(room, b.token).rivalOut, [y]);
+  act(room, a.token, { action: 'add', id: y });
+  assert.deepEqual(view(room, a.token).myOut, [], 'no puede estar en las dos listas');
+  act(room, a.token, { action: 'remove', id: y });
 
   act(room, a.token, { action: 'reveal' });
   assert.equal(view(room, a.token).rivalPick, 'Rubios');

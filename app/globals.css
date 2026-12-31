@@ -117,6 +117,7 @@ input.code { text-transform: uppercase; letter-spacing: 0.5em; font-weight: 700;
 .chip { flex: none; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); }
 .chip.on { background: var(--cyan); color: var(--ink); font-weight: 600; }
 .catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; max-height: 68vh; overflow-y: auto; padding: 6px; align-content: start; grid-auto-rows: max-content; }
+.catalog .hint { grid-column: 1 / -1; text-align: center; }
 .catalog .tile.selected { background: var(--yellow); box-shadow: 0 0 0 4px var(--pink); }
 .overlay { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; overflow-y: auto; background: rgba(10, 5, 30, 0.82); }
 .popup { display: grid; gap: 14px; justify-items: center; width: min(92vw, 340px); padding: 20px; border-radius: 24px; background: #2a1a62; border: 3px solid var(--yellow); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
@@ -167,18 +168,30 @@ button.badge { min-width: 28px; font-size: 0.9rem; }
 .cats .notice { margin-bottom: 0; }
 .cats .sides { align-items: stretch; }
 .cats .side { grid-template-rows: auto auto 1fr; gap: 8px; padding: 16px; min-width: 0; }
-.cats .list { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 12px; padding: 8px 8px 8px 4px; height: clamp(180px, calc(100vh - 340px), 520px); overflow-y: auto; align-content: start; grid-auto-rows: max-content; }
+.cats .list { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 10px; padding: 8px 8px 8px 4px; height: clamp(150px, calc(100vh - 390px), 500px); overflow-y: auto; align-content: start; grid-auto-rows: max-content; }
 .cats .name { font-size: 0.75rem; }
 .cats .name small { display: none; }
 .cats .item .badge { top: -4px; right: -4px; }
-.cats .side > .hint { align-self: center; min-height: clamp(180px, calc(100vh - 340px), 520px); display: grid; place-items: center; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; width: 100%; }
+.split > div { display: grid; grid-template-rows: auto 1fr; gap: 4px; padding: 8px 4px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); }
+.split h3 { font-size: 0.95rem; }
+.split .out .tile { filter: grayscale(1) brightness(0.7); }
+.btn.no { background: #a3143f; color: #fff; }
+.split .hint { align-self: center; min-height: clamp(150px, calc(100vh - 390px), 500px); display: grid; place-items: center; font-size: 0.85rem; }
 .sheet { display: grid; gap: 10px; justify-items: end; align-self: start; width: min(100%, 1000px); }
 .sheet .picker { width: 100%; background: #2a1a62; }
 .sheet .catalog { max-height: 48vh; }
+.sheet .picker { grid-template-columns: minmax(0, 1fr); }
+.sheet .picker > .btn { white-space: normal; overflow-wrap: anywhere; }
 
 @media (max-width: 800px) {
-  .cats .list, .cats .side > .hint { height: 26vh; min-height: 150px; }
+  .cats .list { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); height: auto; min-height: 90px; overflow: visible; }
+  .split .hint { min-height: 90px; }
+  .cats .name { font-size: 0.65rem; }
 }
+
+/* Comodín: la carta con solo el nombre */
+.cats .tile.wild { display: grid; place-items: center; aspect-ratio: 4 / 6; height: auto; padding: 8px 4px; border: 3px dashed var(--pink); font-weight: 700; font-size: 0.85rem; line-height: 1.2; text-align: center; overflow: hidden; overflow-wrap: anywhere; }
 
 /* Cambiar de juego dentro de la sala */
 .switcher { display: grid; gap: 12px; width: 100%; text-align: center; background: #2a1a62; }
@@ -196,6 +209,18 @@ button.badge { min-width: 28px; font-size: 0.9rem; }
   .home .modes { margin-bottom: 4px; }
   .home .mode { padding: 8px 12px; }
 }
+
+/* Inicio en pantallas anchas: nombre y código lado a lado, y los cuatro juegos en una fila */
+.who { display: grid; gap: 8px; }
+@media (min-width: 900px) {
+  .home { max-width: 1040px; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+  .home > .or, .home > .modes, .home > .btn.big { grid-column: 1 / -1; }
+  .home .modes { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; margin-bottom: 0; }
+  .home > .btn.big { justify-self: center; min-width: 320px; }
+}
+
+/* El inicio va centrado en la ventana */
+main:has(.home) { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 
 /* En pantallas anchas las cartas van al costado para que las 3 filas entren sin hacer scroll. */
 @media (min-width: 1000px) {

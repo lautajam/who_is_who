@@ -287,12 +287,14 @@ function Home({ onSend, busy }) {
   return (
     <>
       <section className="panel home">
-        <label htmlFor="name">Tu nombre</label>
-        <div className="row">
-          <input id="name" value={name} maxLength={20} onChange={(e) => setName(e.target.value)} />
-          <motion.button type="button" className="btn ghost" whileTap={{ rotate: 180 }} onClick={() => setName(randomName())} aria-label="Generar otro nombre">
-            🎲
-          </motion.button>
+        <div className="who">
+          <label htmlFor="name">Tu nombre</label>
+          <div className="row">
+            <input id="name" value={name} maxLength={20} onChange={(e) => setName(e.target.value)} />
+            <motion.button type="button" className="btn ghost" whileTap={{ rotate: 180 }} onClick={() => setName(randomName())} aria-label="Generar otro nombre">
+              🎲
+            </motion.button>
+          </div>
         </div>
 
         <form
@@ -310,7 +312,7 @@ function Home({ onSend, busy }) {
           </div>
         </form>
 
-        <label>O creá una sala</label>
+        <label className="or">O creá una sala</label>
         <ModeSelector value={mode} onChange={setMode} />
         <motion.button type="button" className="btn big" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }} disabled={busy || !name.trim()} onClick={() => go({ action: 'create', mode })}>
           Crear sala

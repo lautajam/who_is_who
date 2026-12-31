@@ -1,0 +1,640 @@
+#Anime
+@anilist
+Killua Zoldyck|27
+Luffy Monkey|40
+Lelouch Lamperouge|417
+Ken Kaneki|87275
+Maomao|126824
+Arataka Reigen|89334
+Frieren|176754
+Guts|422
+Kurisu Makise|34470
+Thorfinn Karlsefni|10138
+Rintarou Okabe|35252
+Mai Sakurajima|127222
+Violet Evergarden|90169
+Kurapika|28
+Kaguya Shinomiya|120649
+Shigeo Kageyama|89616
+Sakura Matou|500
+Marin Kitagawa|133676
+Shouto Todoroki|89220
+Megumi Fushiguro|126635
+Joseph Joestar|6356
+Megumin|89361
+Subaru Natsuki|88573
+Rem|88575
+Ichigo|124382
+Itsuki Nakano|126375
+Askeladd|13020
+Chika Fujiwara|121103
+Osamu Dazai|89198
+Miko Iino|125886
+Kiyotaka Ayanokouji|123212
+Gintoki Sakata|672
+Asuka Langley Souryuu|94
+Hitagi Senjougahara|22037
+Zero Two|124381
+Aki Hayakawa|137081
+Senkuu Ishigami|124142
+Gon Freecss|30
+Kusuo Saiki|90107
+Jin-U Seong|129928
+Yor Forger|138102
+Izumi Miyamura|66173
+Yuu Ishigami|121102
+Ichigo Kurosaki|5
+Roy Mustang|68
+Armin Arlert|46494
+Shouyou Hinata|64769
+Shinobu Oshino|23602
+Hange Zoe|71121
+Joutarou Kuujou|4003
+Kento Nanami|133704
+Rimuru Tempest|123962
+Hisoka Morow|31
+Anya Forger|138100
+Hitori Gotou|257562
+Nobara Kugisaki|133700
+Homura Akemi|38005
+Maki Zenin|134167
+Rin Toosaka|498
+Erwin Smith|46496
+Hachiman Hikigaya|67065
+Koyomi Araragi|22036
+Yato|84677
+Kana Arima|188783
+Tobio Kageyama|64771
+Giyuu Tomioka|130050
+Artoria Pendragon|497
+Roxy Migurdia|88350
+Kyouko Hori|66171
+Rei Ayanami|86
+Shouko Nishimiya|80243
+Yuuta Okkotsu|129571
+Shinji Ikari|89
+Miku Nakano|126373
+Johan Liebert|719
+Kyoujurou Rengoku|129133
+Misato Katsuragi|1259
+Reze|148740
+Shouya Ishida|80491
+C.C.|1111
+Ai Hayasaka|121104
+Sakuta Azusagawa|127221
+Nino Nakano|126372
+Vladilena Milizé|141061
+Gyro Zeppeli|11772
+Phosphophyllite|123385
+Kurena Kukumila|174873
+Kyou Souma|209
+Yuu Nishinoya|67327
+Yami Sukehiro|124440
+Karma Akabane|71933
+Asuna Yuuki|36828
+Loid Forger|138101
+Mami Nanami|154224
+Gabi Braun|125659
+Yukino Yukinoshita|67067
+Kenma Kozume|71267
+Musashi Miyamoto|6194
+Lucy|284157
+Kazuma Satou|89364
+Koro-sensei|65643
+Toge Inumaki|157115
+Ray|121724
+Fern|183965
+Shinobu Kochou|136070
+Kaori Miyazono|69411
+Manjirou Sano|145341
+Kamina|2075
+Chrollo Lucilfer|58
+Dio Brando|4004
+Meruem|23277
+Law Trafalgar|13767
+Miyuki Shirogane|121101
+Tooru Oikawa|71611
+Ash Lynx|13580
+Asta|123285
+Tooru Honda|207
+Kenzou Tenma|718
+Tatsumaki|81929
+Kazuto Kirigaya|36765
+Rudeus Greyrat|88348
+Shouta Aizawa|89225
+Yumeko Jabami|121889
+Taiga Aisaka|12064
+Hanako|128651
+Howl|507
+Jousuke Higashikata|13085
+Yoshikage Kira|12055
+Lain Iwakura|2219
+Touka Kirishima|87277
+Suguru Getou|133699
+Griffith|424
+Shinei Nouzen|141060
+Simon|2257
+Shikamaru Nara|2007
+Ryuuko Matoi|83797
+Sasha Blouse|45887
+Kurumi Tokisaki|70069
+Revy|458
+Kisuke Urahara|210
+Nana Oosaki|702
+Jolyne Kuujou|11222
+Rikka Takanashi|65865
+Tsubasa Hanekawa|22055
+Shouko Komi|121956
+Touji Fushiguro|162722
+Momo Ayase|222594
+Tengen Uzui|136071
+Kei Tsukishima|67329
+Eris Boreas Greyrat|88349
+Reiner Braun|46484
+Johnny Joestar|19492
+Gilgamesh|2514
+Rukia Kuchiki|6
+Chisato Nishikigi|260329
+Misa Amane|835
+Juuzou Suzuya|88412
+Cid Kagenou|136837
+Eikichi Onizuka|434
+Nijika Ijichi|261674
+Holo|7373
+Alphonse Elric|12
+Aoi Toudou|137975
+Ranpo Edogawa|89201
+Hina Chouno|218648
+Houtarou Oreki|55131
+Wolfgang Grimmer|3096
+Nazuna Nanakusa|168774
+Ace Portgas|2072
+Ban|77605
+Sousuke Aizen|1086
+Yoruichi Shihouin|908
+Toshinori Yagi|89224
+Ryou Yamada|264529
+Akame|63351
+Akane Kurokawa|203384
+Kiritsugu Emiya|10010
+Ai Hoshino|172759
+Nagisa Shiota|65645
+Erza Scarlet|5189
+Faye Valentine|2
+Rohan Kishibe|12659
+Chuuya Nakahara|89853
+Chousou|157116
+Giorno Giovanna|10529
+Raphtalia|88889
+Koutarou Bokuto|88937
+Mitsuri Kanroji|136072
+Tanya Degurechaff|121052
+Eijirou Kirishima|89243
+Yui Hirasawa|19565
+Chifuyu Matsuno|145344
+Bruno Bucciarati|13045
+Aira Shiratori|245466
+Norman|121700
+Souma Yukihira|75216
+Esdeath|65239
+Death the Kid|8455
+Stark|184313
+Meguru Bachira|162213
+Rei Kiriyama|21044
+Tetsurou Kuroo|71269
+Chizuru Ichinose|128106
+Legoshi|125168
+Deishuu Kaiki|53641
+Mio Akiyama|19566
+Ken Ryuuguji|145345
+Kaoruko Waguri|268676
+Benimaru Shinmon|130848
+Asa Mitaka|282389
+Rias Gremory|50389
+Nanachi|122445
+Yui Yuigahama|67069
+Leorio Paradinight|29
+Himiko Toga|125619
+Seishirou Nagi|162969
+Jean Kirstein|46498
+Garou|89277
+Yoichi Isagi|140856
+Hyakkimaru|14864
+Echidna|129330
+Iris|130716
+Yuno Gasai|4963
+Darkness|89363
+Mayuri Shiina|35253
+David Martinez|284158
+Kenpachi Zaraki|909
+Shirley Fenette|1120
+Aquamarine Hoshino|183885
+Kanna Kamui|120974
+Rebecca|284163
+Kagura|674
+Albedo|89122
+Shiro|82525
+Madoka Kaname|37832
+Mikoto Misaka|13701
+Vanitas|89590
+Minato Namikaze|2535
+Nao Tomori|88951
+Ochako Uraraka|89221
+Vash the Stampede|162
+Elaina|125736
+Shun Kaidou|90112
+Gabimaru|137260
+Tomoe|18344
+Dabi|126378
+Kaworu Nagisa|1261
+Ais Wallenstein|87655
+Punpun Onodera|17706
+Pochita|170266
+Momonga|89103
+Kumiko Oumae|88708
+Usopp|724
+Kanao Tsuyuri|139038
+Naofumi Iwatani|88817
+Shinra Kusakabe|120462
+Tomura Shigaraki|89226
+Reki Kyan|195120
+Rio Futaba|127633
+Emma|121725
+Rin Okumura|24482
+Kosaki Onodera|52723
+Koushi Sugawara|67321
+Takumi Usui|14523
+Sebastian Michaelis|10863
+Kobeni Higashiyama|144594
+Yona|43814
+Shirou Emiya|496
+Akeno Himejima|51347
+Tohru|120970
+Hak Son|43815
+Pain|3180
+Yotsuba Nakano|126374
+Natsu Dragneel|5187
+Shinoa Hiiragi|83017
+Jinshi|127278
+Rin Shima|124586
+Muichirou Tokitou|136069
+Nadeko Sengoku|22050
+Nana Komatsu|701
+Hayase Nagatoro|124696
+Himmel|184311
+Gen Asagiri|127445
+Maka Albarn|8439
+Ken Takakura|222593
+Mafuyu Satou|136844
+Beatrice|90181
+Dok-Ja Kim|180887
+Tomoya Okazaki|4606
+Ryuunosuke Akutagawa|89199
+Haruhi Fujioka|18
+Arthur Boyle|130715
+Noriaki Kakyouin|8945
+Kousei Arima|69407
+Shino Asada|55147
+Tamaki Suou|19
+Mugen|390
+Noelle Silva|123283
+Tenshi no Akuma|152231
+Mitsuha Miyamizu|121514
+Mayoi Hachikuji|22052
+Mikaela Hyakuya|87287
+Yatora Yaguchi|144674
+Sylphiette|88346
+Annie Leonhart|46490
+Akira Fudou|2456
+Langa Hasegawa|195116
+Sawako Kuronuma|6977
+Kyouko Kirigiri|63845
+Eru Chitanda|55133
+Hae-In Cha|138789
+Yuki Souma|208
+William Moriarty|151486
+Jean-Pierre Polnareff|4368
+Aguero Agnis Khun|84781
+Tsukasa Yuzaki|131106
+Denki Kaminari|89249
+Mashiro Shiina|61371
+Casca|423
+Marcille Donato|127292
+Hanamichi Sakuragi|310
+Ulquiorra Cifer|1081
+Shiki Ryougi|3105
+Suzune Horikita|123213
+Azusa Nakano|21173
+Ougi Oshino|87886
+Lucy Heartfilia|5186
+Himeno|144596
+Ikuyo Kita|266041
+Brook|5627
+Ginko|425
+Guido Mista|13084
+Ram|88576
+Takina Inoue|260328
+Mary Saotome|122687
+Tsuyu Asui|89223
+Mako Mankanshoku|87511
+Yuuichi Katagiri|122064
+Fubuki|81931
+Meliodas|72921
+Naoka Ueno|124026
+Erina Nakiri|75284
+Tsumugi Kotobuki|19568
+Akaza|141694
+Bojji|209532
+Keigo Takami|128299
+Grimmjow Jaegerjaquez|1080
+Feitan Portor|3195
+Ruby Hoshino|183884
+Winry Rockbell|63
+Haruhi Suzumiya|251
+Kanade Tachibana|22369
+Nagito Komaeda|73227
+Hirotaka Nifuji|122189
+Eiji Okumura|21928
+Kotarou Katsura|1533
+Riza Hawkeye|70
+Rui Tachibana|127596
+Joe Yabuki|11804
+Shinya Kougami|68315
+Kyouka Jirou|89897
+Isaac Foster|123328
+Chisa Kotegawa|123181
+Nene Yashiro|128652
+Yuri Nakamura|22370
+Izaya Orihara|24596
+Suruga Kanbaru|22054
+Hancock Boa|16342
+Keisuke Baji|145343
+Ryuunosuke Tanaka|67325
+Alisa Kujou|217334
+Fushi|136548
+Daiki Aomine|36820
+Orihime Inoue|7
+Mirio Toogata|123527
+Xiaoshi Cheng|218266
+Ritsu Tainaka|19567
+Sinbad|42528
+Crona|11919
+Soul Eater Evans|8456
+Ippo Makunouchi|15
+Decim|81853
+Tamaki Amajiki|125934
+Qifrey|129841
+Doflamingo Donquixote|2754
+Gohan Son|2093
+Ritsuka Uenoyama|136843
+Yuusuke Urameshi|729
+Victor Nikiforov|90225
+Miyako Shikimori|155702
+Milim Nava|128036
+Ayumu Kasuga|183
+Motoko Kusanagi|1795
+Escanor|90202
+Nagisa Furukawa|4604
+Noé Archiviste|89835
+Krista Lenz|62481
+Newgate Edward|2751
+Ryou Asuka|4092
+Chitoge Kirisaki|48391
+
+#Superhéroes y cómics
+@anilist
+Cyclops|Cyclops
+Jean Grey|Jean Grey
+Beast|Beast
+Iceman|Iceman
+Angel|Angel
+Nightcrawler|Nightcrawler
+Colossus|Colossus
+Jubilee|Jubilee
+Mystique|Mystique
+Sabretooth|Sabretooth
+Juggernaut|Juggernaut
+Apocalypse|Apocalypse
+Cable|Cable
+Bishop|Bishop
+Psylocke|Psylocke
+Emma Frost|Emma Frost
+X-23|X-23
+Quicksilver|Quicksilver
+War Machine|War Machine
+Falcon|Falcon
+Winter Soldier|Winter Soldier
+Nick Fury|Nick Fury
+She-Hulk|She-Hulk
+Mister Fantastic|Mister Fantastic
+Invisible Woman|Invisible Woman
+Human Torch|Human Torch
+Thing|Thing
+Doctor Doom|Doctor Doom
+Galactus|Galactus
+Namor|Namor
+Blade|Blade
+Moon Knight|Moon Knight
+Iron Fist|Iron Fist
+Luke Cage|Luke Cage
+Jessica Jones|Jessica Jones
+Elektra|Elektra
+Kingpin|Kingpin
+Bullseye|Bullseye
+Sandman|Sandman
+Electro|Electro
+Vulture|Vulture
+Lizard|Lizard
+Mysterio|Mysterio
+Rhino|Rhino
+Kraven the Hunter|Kraven the Hunter
+Carnage|Carnage
+Black Cat|Black Cat
+Red Skull|Red Skull
+Ultron|Ultron
+Nebula|Nebula
+Drax the Destroyer|Drax the Destroyer
+Mantis|Mantis
+Hela|Hela
+Red Hulk|Red Hulk
+Abomination|Abomination
+Nova|Nova
+Ms. Marvel|Ms. Marvel
+Domino|Domino
+Havok|Havok
+Blob|Blob
+Sentry|Sentry
+Hyperion|Hyperion
+Martian Manhunter|Martian Manhunter
+Green Arrow|Green Arrow
+Black Canary|Black Canary
+Hawkgirl|Hawkgirl
+Black Adam|Black Adam
+Zatanna|Zatanna
+John Constantine|John Constantine
+Swamp Thing|Swamp Thing
+Darkseid|Darkseid
+Doomsday|Doomsday
+General Zod|General Zod
+Brainiac|Brainiac
+Deathstroke|Deathstroke
+Scarecrow|Scarecrow
+Ra's Al Ghul|Ra's Al Ghul
+Killer Croc|Killer Croc
+Deadshot|Deadshot
+Red Hood|Red Hood
+Red Robin|Red Robin
+Huntress|Huntress
+Firestorm|Firestorm
+Plastic Man|Plastic Man
+Etrigan|Etrigan
+Sinestro|Sinestro
+Captain Cold|Captain Cold
+Gorilla Grodd|Gorilla Grodd
+Black Manta|Black Manta
+Cheetah|Cheetah
+Lobo|Lobo
+Rorschach|Rorschach
+Ozymandias|Ozymandias
+Spectre|Spectre
+Power Girl|Power Girl
+Krypto|Krypto
+Big Barda|Big Barda
+Bizarro|Bizarro
+Ego|Ego
+Kick-Ass|Kick-Ass
+Judge Dredd|Judge Dredd
+
+#Pokémon
+@poke
+Ivysaur|2
+Venusaur|3
+Charmeleon|5
+Wartortle|8
+Blastoise|9
+Caterpie|10
+Butterfree|12
+Pidgey|16
+Rattata|19
+Ekans|23
+Arbok|24
+Raichu|26
+Sandshrew|27
+Clefairy|35
+Vulpix|37
+Ninetales|38
+Zubat|41
+Oddish|43
+Diglett|50
+Growlithe|58
+Arcanine|59
+Poliwag|60
+Abra|63
+Alakazam|65
+Geodude|74
+Ponyta|77
+Magnemite|81
+Gastly|92
+Haunter|93
+Hypno|97
+Voltorb|100
+Koffing|109
+Rhydon|112
+Chansey|113
+Kangaskhan|115
+Horsea|116
+Staryu|120
+Scyther|123
+Jynx|124
+Electabuzz|125
+Magmar|126
+Pinsir|127
+Tauros|128
+Vaporeon|134
+Jolteon|135
+Flareon|136
+Porygon|137
+Omanyte|138
+Kabuto|140
+Aerodactyl|142
+Articuno|144
+Zapdos|145
+Moltres|146
+Chikorita|152
+Cyndaquil|155
+Totodile|158
+Pichu|172
+Marill|183
+Sudowoodo|185
+Wooper|194
+Espeon|196
+Wobbuffet|202
+Scizor|212
+Heracross|214
+Teddiursa|216
+Houndoom|229
+Raikou|243
+Entei|244
+Suicune|245
+Tyranitar|248
+Ho-Oh|250
+Celebi|251
+Treecko|252
+Torchic|255
+Mudkip|258
+Blaziken|257
+Gardevoir|282
+Sableye|302
+Aggron|306
+Flygon|330
+Absol|359
+Salamence|373
+Metagross|376
+Latias|380
+Latios|381
+Kyogre|382
+Groudon|383
+Deoxys|386
+Jirachi|385
+Piplup|393
+Chimchar|390
+Turtwig|387
+Garchomp|445
+Riolu|447
+Leafeon|470
+Glaceon|471
+Giratina|487
+Arceus|493
+Dialga|483
+Palkia|484
+Darkrai|491
+Snivy|495
+Oshawott|501
+Tepig|498
+Zorua|570
+Zoroark|571
+Reshiram|643
+Zekrom|644
+Fennekin|653
+Froakie|656
+Chespin|650
+Goomy|704
+Xerneas|716
+Rowlet|722
+Litten|725
+Popplio|728
+Decidueye|724
+Incineroar|727
+Scorbunny|813
+Sobble|816
+Grookey|810
+Cinderace|815
+Corviknight|823
+Dragapult|887
+Zacian|888
+Sprigatito|906
+Fuecoco|909
+Quaxly|912
+Miraidon|1008
+Koraidon|1007
+Tinkaton|959

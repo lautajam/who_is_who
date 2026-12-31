@@ -38,7 +38,7 @@ No hace falta crear ninguna base: las salas viven en un Durable Object (`worker/
 Editá los archivos de `data/lists/` y corré `npm run fotos`.
 
 - `#Nombre` define la categoría.
-- `@en` / `@es` (Wikipedia), `@anilist`, `@dz` (Deezer), `@tw` (Twitch), `@poke`, `@flip` (Imgflip) definen de dónde sale la foto.
+- `@en` / `@es` (Wikipedia), `@anilist`, `@dz` (Deezer), `@tw` (Twitch), `@poke`, `@flip` (Imgflip), `@url` (dirección directa de la imagen) definen de dónde sale la foto.
 - Cada línea es `Nombre visible|título o usuario en esa fuente`.
 
 Para reemplazar una foto, pisá `public/p/<id>.webp`. Los que no consiguieron foto quedan en `data/missing.txt`.
@@ -47,4 +47,4 @@ Para reemplazar una foto, pisá `public/p/<id>.webp`. Los que no consiguieron fo
 
 ## Sobre las fotos
 
-Son de terceros (Wikipedia, AniList, Deezer, Twitch, Imgflip) y muchas tienen derechos de autor. Está pensado para jugar entre amigos, no para publicarlo o venderlo.
+Son de terceros (Wikipedia, AniList, Deezer, Twitch, Imgflip, TVmaze, superhero-api) y muchas tienen derechos de autor. Está pensado para jugar entre amigos, no para publicarlo o venderlo.

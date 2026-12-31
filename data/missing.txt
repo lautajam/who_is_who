@@ -41,7 +41,6 @@ en	Todd Chavez	Todd Chavez
 en	Mate	Mater
 en	Nemo	Nemo (Finding Nemo)
 en	Sulley	James P. Sullivan
-en	Boo	Boo (Monsters, Inc.)
 en	Remy	Remy (Ratatouille)
 en	Russell	Russell (character)
 en	Tristeza	Sadness (Inside Out)
@@ -58,7 +57,6 @@ en	Lord Farquaad	Lord Farquaad
 en	Minions	Minions
 en	Agnes	Agnes Gru
 en	Vector	Vector (character)
-en	Alex	Alex (Madagascar)
 en	Marty	Marty (Madagascar)
 en	Rey Julien	King Julien XIII
 en	Skipper	Skipper (Madagascar)
@@ -82,7 +80,6 @@ en	Beetlejuice	Beetlejuice (character)
 en	Thomas Shelby	Thomas Shelby
 es	Violetta	Violetta (serie de televisión)
 en	Arthur Morgan	Arthur Morgan
-en	Red	Red (Pokémon)
 en	Duke Nukem	Duke Nukem
 anilist	Cell	Perfect Cell
 anilist	Hinata	Hinata Hyūga

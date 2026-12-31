@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { PickerSheet } from './Picker';
 import { drawCategories } from '../lib/categories';
+import { WILDCARD } from '../lib/game';
 import { BY_ID, Caption, NextRoundButton, Photo, RevealButton, useCelebration } from './Card';
 
 // Las ideas de esta ronda. Quedan guardadas para que no cambien al recargar.
@@ -53,20 +54,25 @@ export function CategoryForm({ rival, onPick, busy, storageKey }) {
   );
 }
 
-// Los personajes que ya sabés que entran en una categoría.
+// Una lista de personajes anotados.
 function Found({ ids, onRemove, empty }) {
   if (!ids.length) return <p className="hint">{empty}</p>;
   return (
     <div className="list">
       {ids.map((id) => {
-        const character = BY_ID.get(id);
+        const wild = id.startsWith(WILDCARD);
+        const character = wild ? { name: id.slice(1) } : BY_ID.get(id);
         if (!character) return null;
         return (
           <motion.div key={id} className="item" initial={{ scale: 0, rotate: -12 }} animate={{ scale: 1, rotate: 0 }}>
-            <div className="tile">
-              <Photo character={character} />
-              <Caption character={character} />
-            </div>
+            {wild ? (
+              <div className="tile wild">{character.name}</div>
+            ) : (
+              <div className="tile">
+                <Photo character={character} />
+                <Caption character={character} />
+              </div>
+            )}
             {onRemove && (
               <button type="button" className="badge" aria-label={`Sacar a ${character.name}`} onClick={() => onRemove(id)}>
                 ✕
@@ -79,14 +85,30 @@ function Found({ ids, onRemove, empty }) {
   );
 }
 
+// Los que entran en la categoría y los que no, uno al lado del otro.
+function Lists({ yes, no, onRemove }) {
+  return (
+    <div className="split">
+      <div>
+        <h3>✅ Entran</h3>
+        <Found ids={yes} empty="Nadie todavía." onRemove={onRemove} />
+      </div>
+      <div className="out">
+        <h3>❌ No entran</h3>
+        <Found ids={no} empty="Nadie todavía." onRemove={onRemove} />
+      </div>
+    </div>
+  );
+}
+
 export function CategoryBoard({ state, send, busy }) {
   const over = state.phase === 'revealed';
   const uncovered = Boolean(state.rivalPick); // mi categoría ya se ve
   const [adding, setAdding] = useState(false);
   useCelebration(uncovered);
 
-  const add = (id) => {
-    send({ action: 'add', id });
+  const add = (id, fits = true) => {
+    send({ action: 'add', id, fits });
     setAdding(false);
   };
 
@@ -111,17 +133,17 @@ export function CategoryBoard({ state, send, busy }) {
         <section className="panel side">
           <h2>Tu categoría</h2>
           <p className="category">{state.rivalPick ?? '???'}</p>
-          <Found ids={state.myList} empty="Cuando te digan que sí, agregalo y aparece acá." onRemove={over ? null : (id) => send({ action: 'remove', id })} />
+          <Lists yes={state.myList} no={state.myOut} onRemove={over ? null : (id) => send({ action: 'remove', id })} />
         </section>
         <section className="panel side">
           <h2>La de {state.rival}</h2>
           <p className="category">{state.myPick}</p>
-          <Found ids={state.rivalList} empty={`${state.rival} todavía no anotó a nadie.`} />
+          <Lists yes={state.rivalList} no={state.rivalOut} />
         </section>
       </div>
 
       {adding && !uncovered && (
-        <PickerSheet label="Agregar personaje" onClose={() => setAdding(false)} title="¿Quién entra en tu categoría?" action="Agregar a mi lado" taken={state.myList} withRandom={false} busy={busy} onPick={add} />
+        <PickerSheet label="Agregar personaje" onClose={() => setAdding(false)} title="¿Por quién preguntaste?" action="✅ Entra" taken={[...state.myList, ...state.myOut]} withRandom={false} busy={busy} onPick={(id) => add(id)} onReject={(id) => add(id, false)} onWildcard={(name) => add(WILDCARD + name)} />
       )}
     </div>
   );
