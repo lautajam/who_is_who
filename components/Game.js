@@ -141,6 +141,7 @@ export default function Game() {
         {state ? (
           <header className="topbar">
             <h1>
+              <img src="/logo.svg" alt="" />
               Adivi<span>ná</span>
             </h1>
             <div className="info">

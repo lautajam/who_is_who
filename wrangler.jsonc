@@ -1,5 +1,5 @@
 {
-  "name": "quien-es-quien",
+  "name": "adivina",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-17",
   "assets": { "directory": "out", "binding": "ASSETS" },

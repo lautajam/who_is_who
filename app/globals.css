@@ -43,6 +43,7 @@ h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
 /* Dentro de una sala: una sola barra, con el nombre, los datos y los botones */
 .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 14px; padding: 8px 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); }
 .topbar h1 { font-size: 1.7rem; line-height: 1.2; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
+.topbar h1 img { width: 34px; vertical-align: middle; margin: -4px 8px 0 0; }
 .info, .topbar nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .pill { padding: 6px 14px; border-radius: 99px; background: rgba(0, 0, 0, 0.3); white-space: nowrap; }
 .pill b { color: var(--yellow); font-weight: 700; }
@@ -187,7 +188,7 @@ button.badge { min-width: 28px; font-size: 0.9rem; }
 /* Ventanas bajas: el inicio se aprieta para que "Crear sala" se vea sin bajar */
 @media (min-width: 701px) and (max-height: 820px) {
   header { margin-bottom: 10px; }
-  header .logo { display: none; }
+  header .logo { width: 44px; }
   .home { max-width: 720px; gap: 8px; padding: 16px 24px; }
   .home input { padding: 8px 14px; }
   .home .btn { padding: 9px 20px; }
