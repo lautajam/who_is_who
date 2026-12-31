@@ -5,7 +5,7 @@ Juego de a dos para jugar en llamada. Cuatro modos:
 - **¿Quién es Quién?:** el clásico, con tablero de 24.
 - **¿Quién soy?:** solo las dos cartas.
 - **Categorías:** cada uno le pone una categoría al otro (“pelo rosa”), pregunta por personajes y anota los que entran hasta adivinarla.
-- **Puntos:** cada uno elige 10 personajes y da palabras para que el otro los adivine. La primera palabra vale 10 puntos y cada una más resta 1, hasta un mínimo de 1.
+- **Puntos:** cada uno elige 10 personajes y da pistas para que el otro los adivine. La primera pista vale 10 puntos y cada una más resta 1, hasta un mínimo de 1.
 
 ## Probarlo en tu compu
 

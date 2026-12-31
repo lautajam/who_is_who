@@ -6,7 +6,9 @@ import { PickerSheet } from './Picker';
 import { BY_ID, Caption, NextRoundButton, Photo, useCelebration } from './Card';
 
 const SIZE = 10;
-const MAX = 10;
+const MAX = 10; // tope de pistas y de puntos
+// La primera pista vale 10 puntos y cada una más resta 1.
+const pointsFor = (clues) => MAX + 1 - clues;
 
 // Armar la lista de 10 que el rival va a tener que adivinar.
 export function ListPicker({ state, onPick, busy }) {
@@ -79,29 +81,28 @@ function Slot({ entry, onClick, label }) {
   );
 }
 
-// Contador para quien da las palabras: arranca en 10 y baja con cada palabra.
-function Counter({ entry, rival, busy, value, onChange, onSave, onClose }) {
+// Contador para quien da las pistas: arranca en 0 y sube con cada una, hasta 10.
+function Counter({ entry, rival, busy, clues, onChange, onSave, onClose }) {
   const character = BY_ID.get(entry.id);
+  const points = clues ? pointsFor(clues) : null;
   return createPortal(
     <div className="overlay" onClick={onClose}>
       <div className="popup" role="dialog" aria-modal="true" aria-label={character.name} onClick={(e) => e.stopPropagation()}>
         <h2>{character.name}</h2>
-        <p className="counter">{value}</p>
-        <p className="hint">
-          {value === 1 ? '10 palabras o más' : `${MAX + 1 - value} ${value === MAX ? 'palabra' : 'palabras'}`}
-        </p>
+        <p className="counter">{clues}</p>
+        <p className="hint">{clues === 1 ? 'pista' : clues === MAX ? 'pistas o más' : 'pistas'}</p>
         <div className="row">
-          <button type="button" className="btn pink" disabled={value === 1} onClick={() => onChange(value - 1)}>
-            Otra palabra −1
+          <button type="button" className="btn pink" disabled={clues === MAX} onClick={() => onChange(clues + 1)}>
+            Otra pista +1
           </button>
-          <button type="button" className="btn ghost" disabled={value === MAX} onClick={() => onChange(value + 1)} aria-label="Sumar un punto">
-            +1
+          <button type="button" className="btn ghost" disabled={clues === 0} onClick={() => onChange(clues - 1)} aria-label="Restar una pista">
+            −1
           </button>
         </div>
-        <button type="button" className="btn big" disabled={busy} onClick={onSave}>
+        <button type="button" className="btn big" disabled={busy || !points} onClick={onSave}>
           Anotar y destapar
         </button>
-        <p className="hint">{rival} lo va a ver con {value} {value === 1 ? 'punto' : 'puntos'}.</p>
+        <p className="hint">{points ? `${rival} lo va a ver con ${points} ${points === 1 ? 'punto' : 'puntos'}.` : 'Sumá cada pista que digas.'}</p>
         <button type="button" className="btn ghost" onClick={onClose}>
           Cerrar
         </button>
@@ -122,7 +123,8 @@ export function PointsBoard({ state, send, busy }) {
   // Mis puntos salen de la lista del rival (la que yo adivino) y los suyos de la mía.
   const mine = total(state.rivalList);
   const theirs = total(state.myList);
-  const value = counts[open] ?? state.myList[open]?.points ?? MAX;
+  const scored = state.myList[open]?.points;
+  const clues = counts[open] ?? (scored ? pointsFor(scored) : 0); // la cuenta es la misma en los dos sentidos
 
   return (
     <div className="stack">
@@ -139,7 +141,7 @@ export function PointsBoard({ state, send, busy }) {
       <div className="sides">
         <section className="panel side">
           <h2>Vos adivinás: {mine} puntos</h2>
-          <p className="hint">{state.rival} te dice las palabras y destapa cada uno.</p>
+          <p className="hint">{state.rival} te dice las pistas y destapa cada uno.</p>
           <div className="list">
             {state.rivalList.map((entry, i) => (
               <Slot key={i} entry={entry} />
@@ -150,7 +152,7 @@ export function PointsBoard({ state, send, busy }) {
           <h2>
             {state.rival} adivina: {theirs} puntos
           </h2>
-          <p className="hint">{over ? 'Tu lista.' : 'Tu lista. Tocá un personaje para contar las palabras y destaparlo.'}</p>
+          <p className="hint">{over ? 'Tu lista.' : 'Tu lista. Tocá un personaje para contar las pistas y destaparlo.'}</p>
           <div className="list">
             {state.myList.map((entry, i) => (
               <Slot key={i} entry={entry} label="Puntuar" onClick={over ? null : () => setOpen(i)} />
@@ -164,10 +166,10 @@ export function PointsBoard({ state, send, busy }) {
           entry={state.myList[open]}
           rival={state.rival}
           busy={busy}
-          value={value}
+          clues={clues}
           onChange={(next) => setCounts((all) => ({ ...all, [open]: next }))}
           onSave={() => {
-            send({ action: 'score', index: open, points: value });
+            send({ action: 'score', index: open, points: pointsFor(clues) });
             setOpen(null);
           }}
           onClose={() => setOpen(null)}

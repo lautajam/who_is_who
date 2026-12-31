@@ -12,7 +12,7 @@ const MODES = {
   clasico: { icon: '🕵️', name: '¿Quién es Quién?', help: 'El de siempre: elegís tu personaje secreto y adivinás el de tu rival preguntando por sí o no, con un tablero de 24.' },
   quiensoy: { icon: '🤔', name: '¿Quién soy?', help: 'Sin tablero: vos elegís el personaje de tu rival y tu rival el tuyo. Cada uno tiene que adivinar quién es.' },
   categorias: { icon: '🏷️', name: 'Categorías', help: 'Le ponés una categoría a tu rival (“pelo rosa”) y tu rival a vos. Preguntá por personajes, anotá los que entran y adiviná la tuya.' },
-  puntos: { icon: '🔟', name: 'Puntos', help: 'Cada uno elige 10 personajes y da palabras para que el otro los adivine. Cuantas menos palabras, más puntos.' },
+  puntos: { icon: '🔟', name: 'Puntos', help: 'Cada uno elige 10 personajes y da pistas para que el otro los adivine. Cuantas menos pistas, más puntos.' },
 };
 const NAMES_A = ['Capibara', 'Mate', 'Alfajor', 'Carpincho', 'Choripán', 'Michi', 'Fernet', 'Ñandú'];
 const NAMES_B = ['Picante', 'Místico', 'Turbo', 'Sigma', 'Feroz', 'Cósmico', 'Fachero', 'God'];
