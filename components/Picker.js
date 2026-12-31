@@ -8,7 +8,8 @@ const PAGE = 60;
 const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const CATEGORIES = ['Todos', ...new Set(CHARACTERS.map((c) => c.category))];
 
-export default function Picker({ title, onPick, busy }) {
+// Con "taken" se arma una lista: los ya elegidos quedan marcados y la ventana se cierra al elegir.
+export default function Picker({ title, onPick, busy, taken, action = 'Elegir', withRandom = true }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(CATEGORIES[0]);
   const [limit, setLimit] = useState(PAGE);
@@ -25,7 +26,8 @@ export default function Picker({ title, onPick, busy }) {
 
   // El azar sale de la categoría o búsqueda que esté puesta.
   const random = () => {
-    const pool = results.length > 1 ? results.filter((c) => c.id !== selected?.id) : CHARACTERS;
+    const free = (list) => list.filter((c) => c.id !== selected?.id && !taken?.includes(c.id));
+    const pool = free(results).length ? free(results) : free(CHARACTERS);
     setSelected(pool[Math.floor(Math.random() * pool.length)]);
   };
 
@@ -46,9 +48,11 @@ export default function Picker({ title, onPick, busy }) {
           placeholder={`Buscá entre ${CHARACTERS.length} personajes…`}
           aria-label="Buscar personaje"
         />
-        <motion.button type="button" className="btn pink" whileTap={{ scale: 0.92, rotate: -3 }} disabled={busy} onClick={random}>
-          🎲 Al azar
-        </motion.button>
+        {withRandom && (
+          <motion.button type="button" className="btn pink" whileTap={{ scale: 0.92, rotate: -3 }} disabled={busy} onClick={random}>
+            🎲 Al azar
+          </motion.button>
+        )}
       </div>
       <div className="chips">
         {CATEGORIES.map((c) => (
@@ -62,7 +66,7 @@ export default function Picker({ title, onPick, busy }) {
           <motion.button
             type="button"
             key={c.id}
-            className={selected?.id === c.id ? 'tile selected' : 'tile'}
+            className={selected?.id === c.id || taken?.includes(c.id) ? 'tile selected' : 'tile'}
             onClick={() => setSelected(c)}
             whileHover={{ y: -4, scale: 1.04 }}
             whileTap={{ scale: 0.95 }}
@@ -99,13 +103,24 @@ export default function Picker({ title, onPick, busy }) {
                     <Photo character={selected} />
                     <Caption character={selected} />
                   </motion.div>
-                  <button type="button" className="btn big" autoFocus disabled={busy} onClick={() => onPick(selected.id)}>
-                    Elegir
+                  <button
+                    type="button"
+                    className="btn big"
+                    autoFocus
+                    disabled={busy || taken?.includes(selected.id)}
+                    onClick={() => {
+                      onPick(selected.id);
+                      if (taken) setSelected(null);
+                    }}
+                  >
+                    {taken?.includes(selected.id) ? 'Ya está en tu lista' : action}
                   </button>
                   <div className="row">
-                    <button type="button" className="btn pink" onClick={random}>
-                      🎲 Otro
-                    </button>
+                    {withRandom && (
+                      <button type="button" className="btn pink" onClick={random}>
+                        🎲 Otro
+                      </button>
+                    )}
                     <button type="button" className="btn ghost" onClick={() => setSelected(null)}>
                       Cancelar
                     </button>
@@ -117,5 +132,20 @@ export default function Picker({ title, onPick, busy }) {
           document.body,
         )}
     </section>
+  );
+}
+
+// El catálogo en una ventana emergente. En el body, para que las animaciones no le corran la posición.
+export function PickerSheet({ label, onClose, ...picker }) {
+  return createPortal(
+    <div className="overlay" onClick={onClose}>
+      <div className="sheet" role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="btn ghost" onClick={onClose}>
+          ✕ Cerrar
+        </button>
+        <Picker {...picker} />
+      </div>
+    </div>,
+    document.body,
   );
 }

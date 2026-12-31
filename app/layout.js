@@ -5,7 +5,7 @@ const body = Fredoka({ subsets: ['latin'], variable: '--font-body' });
 const title = Lilita_One({ subsets: ['latin'], weight: '400', variable: '--font-title' });
 
 export const metadata = {
-  title: '¿Quién es Quién? Cultura pop',
+  title: 'Adiviná · Juegos de cultura pop',
   description: 'Adivinen personajes de la cultura pop jugando en llamada.',
 };
 

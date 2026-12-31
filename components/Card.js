@@ -1,5 +1,7 @@
 'use client';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import confetti from 'canvas-confetti';
 import characters from '../data/characters.json';
 
 export const CHARACTERS = characters;
@@ -53,6 +55,49 @@ export function Tile({ id, index, down, onToggle }) {
         <Caption character={character} />
       </motion.button>
     </motion.div>
+  );
+}
+
+// Festejo cuando "active" pasa a ser verdadero.
+export function useCelebration(active) {
+  useEffect(() => {
+    if (!active) return;
+    const burst = (x) => confetti({ particleCount: 110, spread: 75, origin: { x, y: 0.7 }, disableForReducedMotion: true });
+    burst(0.2);
+    const timer = setTimeout(() => burst(0.8), 250);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return () => clearTimeout(timer);
+  }, [active]);
+}
+
+// Botón que pide un segundo toque, para no revelar sin querer.
+export function RevealButton({ onReveal, busy }) {
+  const [asking, setAsking] = useState(false);
+  useEffect(() => {
+    if (!asking) return;
+    const timer = setTimeout(() => setAsking(false), 4000);
+    return () => clearTimeout(timer);
+  }, [asking]);
+  return (
+    <motion.button
+      type="button"
+      className={asking ? 'btn big pink' : 'btn big'}
+      animate={asking ? { rotate: [0, -3, 3, -3, 3, 0] } : { rotate: 0 }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.93 }}
+      disabled={busy}
+      onClick={() => (asking ? onReveal() : setAsking(true))}
+    >
+      {asking ? '¿Seguro? Tocá de nuevo' : '👀 Revelar'}
+    </motion.button>
+  );
+}
+
+export function NextRoundButton({ onNext, busy }) {
+  return (
+    <motion.button type="button" className="btn big" initial={{ scale: 0 }} animate={{ scale: 1 }} disabled={busy} onClick={onNext}>
+      Jugar otra ronda 🔁
+    </motion.button>
   );
 }
 

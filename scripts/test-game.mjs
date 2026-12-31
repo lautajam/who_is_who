@@ -73,4 +73,84 @@ for (const mode of ['clasico', 'quiensoy']) {
 
 assert.throws(() => view(createRoom('ABCD', 'Ana'), 'token-falso'), /No sos parte/);
 assert.throws(() => createRoom('ABCD', '   '), /nombre/);
-console.log(`OK: ${characters.length} personajes y reglas de los dos modos`);
+// Categorías
+{
+  const room = createRoom('ABCD', 'Ana', 'categorias');
+  const b = joinRoom(room, 'Beto');
+  const a = room.players[0];
+  assert.throws(() => act(room, a.token, { action: 'pick', id: '   ' }), /categoría/);
+  act(room, a.token, { action: 'pick', id: '  Pelo   rosa ' });
+  assert.equal(view(room, b.token).rivalPick, null);
+  act(room, b.token, { action: 'pick', id: 'Rubios' });
+  assert.equal(view(room, a.token).myPick, 'Pelo rosa');
+  assert.equal(view(room, b.token).rivalPick, null, 'no se puede filtrar la categoría');
+
+  act(room, a.token, { action: 'add', id: x });
+  act(room, a.token, { action: 'add', id: x });
+  act(room, a.token, { action: 'add', id: y });
+  act(room, a.token, { action: 'remove', id: y });
+  assert.deepEqual(view(room, a.token).myList, [x]);
+  assert.deepEqual(view(room, b.token).rivalList, [x]);
+  assert.throws(() => act(room, a.token, { action: 'add', id: 'nadie' }), /no existe/);
+
+  act(room, a.token, { action: 'reveal' });
+  assert.equal(view(room, a.token).rivalPick, 'Rubios');
+  assert.equal(room.phase, 'playing');
+  act(room, b.token, { action: 'reveal' });
+  assert.equal(room.phase, 'revealed');
+  act(room, a.token, { action: 'next' });
+  assert.deepEqual(room.players[0].found, []);
+}
+
+// Puntos
+{
+  const room = createRoom('ABCD', 'Ana', 'puntos');
+  const b = joinRoom(room, 'Beto');
+  const a = room.players[0];
+  const list = characters.slice(0, 10).map((c) => c.id);
+  assert.throws(() => act(room, a.token, { action: 'pick', id: list.slice(1) }), /10/);
+  assert.throws(() => act(room, a.token, { action: 'pick', id: [...list.slice(1), list[1]] }), /10/);
+  act(room, a.token, { action: 'pick', id: list });
+  assert.equal(view(room, b.token).rivalList, undefined);
+  act(room, b.token, { action: 'pick', id: list });
+  assert.ok(view(room, b.token).rivalList.every((e) => e.id === null), 'no se puede filtrar la lista');
+
+  act(room, a.token, { action: 'score', index: 0, points: 7 });
+  assert.deepEqual(view(room, b.token).rivalList[0], { id: list[0], points: 7 });
+  assert.equal(view(room, b.token).rivalList[1].id, null);
+  assert.throws(() => act(room, a.token, { action: 'score', index: 10, points: 5 }), /lista/);
+  assert.throws(() => act(room, a.token, { action: 'score', index: 1, points: 0 }), /puntos/);
+  act(room, a.token, { action: 'reveal' });
+  assert.equal(view(room, a.token).rivalPick, null, 'en este modo no se revela todo de una');
+
+  for (const p of [a, b]) list.forEach((_, index) => act(room, p.token, { action: 'score', index, points: 1 }));
+  assert.equal(room.phase, 'revealed');
+  act(room, a.token, { action: 'next' });
+  assert.equal(room.phase, 'picking');
+}
+
+// Cambiar de juego: hace falta que acepten los dos
+{
+  const room = createRoom('ABCD', 'Ana', 'clasico');
+  const a = room.players[0];
+  assert.throws(() => act(room, a.token, { action: 'propose', mode: 'puntos' }), /rival/);
+  const b = joinRoom(room, 'Beto');
+  act(room, a.token, { action: 'pick', id: x });
+  act(room, a.token, { action: 'propose', mode: 'puntos' });
+  assert.deepEqual(view(room, b.token).proposal, { mode: 'puntos', mine: false });
+  act(room, a.token, { action: 'accept', mode: 'puntos' });
+  assert.equal(room.mode, 'clasico', 'no se puede aceptar la propia');
+  act(room, b.token, { action: 'reject' });
+  assert.equal(view(room, a.token).proposal, null);
+  act(room, b.token, { action: 'accept', mode: 'puntos' });
+  assert.equal(room.mode, 'clasico', 'no hay nada que aceptar');
+  act(room, a.token, { action: 'propose', mode: 'categorias' });
+  act(room, b.token, { action: 'accept', mode: 'categorias' });
+  assert.equal(room.mode, 'categorias');
+  assert.equal(room.phase, 'picking');
+  assert.equal(room.round, 2);
+  assert.equal(view(room, a.token).myPick, null);
+  assert.throws(() => act(room, a.token, { action: 'propose', mode: 'nada' }), /no existe/);
+}
+
+console.log(`OK: ${characters.length} personajes y reglas de los cuatro modos`);

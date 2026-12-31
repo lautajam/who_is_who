@@ -1,6 +1,11 @@
-# ¿Quién es Quién? Cultura pop
+# Adiviná · Juegos de cultura pop
 
-Juego de a dos para jugar en llamada. Dos modos: **Clásico** (tablero de 24) y **¿Quién soy?** (solo las dos cartas).
+Juego de a dos para jugar en llamada. Cuatro modos:
+
+- **¿Quién es Quién?:** el clásico, con tablero de 24.
+- **¿Quién soy?:** solo las dos cartas.
+- **Categorías:** cada uno le pone una categoría al otro (“pelo rosa”), pregunta por personajes y anota los que entran hasta adivinarla.
+- **Puntos:** cada uno elige 10 personajes y da palabras para que el otro los adivine. La primera palabra vale 10 puntos y cada una más resta 1, hasta un mínimo de 1.
 
 ## Probarlo en tu compu
 

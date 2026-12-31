@@ -1,14 +1,18 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import confetti from 'canvas-confetti';
 import Picker from './Picker';
-import { CHARACTERS, Photo, SecretCard, Tile } from './Card';
+import { CategoryBoard, CategoryForm } from './Categorias';
+import { ListPicker, PointsBoard } from './Puntos';
+import { CHARACTERS, NextRoundButton, Photo, RevealButton, SecretCard, Tile, useCelebration } from './Card';
 
 const POLL_MS = 1500;
 const MODES = {
-  clasico: { icon: '🕵️', name: 'Clásico', help: 'El de siempre: elegís tu personaje secreto y adivinás el de tu rival preguntando por sí o no, con un tablero de 24.' },
+  clasico: { icon: '🕵️', name: '¿Quién es Quién?', help: 'El de siempre: elegís tu personaje secreto y adivinás el de tu rival preguntando por sí o no, con un tablero de 24.' },
   quiensoy: { icon: '🤔', name: '¿Quién soy?', help: 'Sin tablero: vos elegís el personaje de tu rival y tu rival el tuyo. Cada uno tiene que adivinar quién es.' },
+  categorias: { icon: '🏷️', name: 'Categorías', help: 'Le ponés una categoría a tu rival (“pelo rosa”) y tu rival a vos. Preguntá por personajes, anotá los que entran y adiviná la tuya.' },
+  puntos: { icon: '🔟', name: 'Puntos', help: 'Cada uno elige 10 personajes y da palabras para que el otro los adivine. Cuantas menos palabras, más puntos.' },
 };
 const NAMES_A = ['Capibara', 'Mate', 'Alfajor', 'Carpincho', 'Choripán', 'Michi', 'Fernet', 'Ñandú'];
 const NAMES_B = ['Picante', 'Místico', 'Turbo', 'Sigma', 'Feroz', 'Cósmico', 'Fachero', 'God'];
@@ -42,6 +46,7 @@ export default function Game() {
   const [state, setState] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [switching, setSwitching] = useState(false);
   const version = useRef(0);
 
   const apply = useCallback((next) => {
@@ -54,6 +59,7 @@ export default function Game() {
   const leave = useCallback(() => {
     sessionStorage.removeItem(SESSION);
     version.current = 0;
+    setSwitching(false);
     setSession(null);
     setState(null);
     window.history.replaceState(null, '', '/');
@@ -132,26 +138,41 @@ export default function Game() {
   return (
     <MotionConfig reducedMotion="user">
       <main>
-        <header>
-          <motion.img className="logo" src="/logo.svg" alt="" initial={{ scale: 0, rotate: -180 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring' }} whileHover={{ rotate: 12, scale: 1.15 }} />
-          <motion.h1 initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring' }}>
-            ¿Quién es <span>Quién</span>?
-          </motion.h1>
-          {state && (
-            <div className="bar">
-              <b>Sala {state.code}</b>
-              <span>
+        {state ? (
+          <header className="topbar">
+            <h1>
+              Adivi<span>ná</span>
+            </h1>
+            <div className="info">
+              <span className="pill">
+                Sala <b>{state.code}</b>
+              </span>
+              <span className="pill mode-name">
                 {MODES[state.mode].icon} {MODES[state.mode].name}
               </span>
-              <span>
-                {state.me} vs {state.rival ?? '…'}
+              <span className="pill">
+                <b>{state.me}</b> <em>vs</em> <b>{state.rival ?? '…'}</b>
               </span>
-              <button type="button" className="link" onClick={exit}>
+            </div>
+            <nav>
+              {state.rival && (
+                <button type="button" className="tool" onClick={() => setSwitching(true)}>
+                  🔀 Cambiar juego
+                </button>
+              )}
+              <button type="button" className="tool exit" onClick={exit}>
                 Salir
               </button>
-            </div>
-          )}
-        </header>
+            </nav>
+          </header>
+        ) : (
+          <header>
+            <motion.img className="logo" src="/logo.svg" alt="" initial={{ scale: 0, rotate: -180 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring' }} whileHover={{ rotate: 12, scale: 1.15 }} />
+            <motion.h1 initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring' }}>
+              Adivi<span>ná</span>
+            </motion.h1>
+          </header>
+        )}
 
         {error && (
           <p className="error" role="alert">
@@ -160,15 +181,65 @@ export default function Game() {
         )}
 
         <AnimatePresence mode="wait">
-          <motion.div key={key} {...screen}>
+          {/* Con la ronda en la clave, al cambiar de juego la pantalla arranca de cero */}
+          <motion.div key={`${key}-${state?.round}`} {...screen}>
             {!state && <Home onSend={send} busy={busy} />}
             {state?.phase === 'waiting' && <Waiting state={state} />}
             {state?.phase === 'picking' && <Picking state={state} send={send} busy={busy} />}
-            {(state?.phase === 'playing' || state?.phase === 'revealed') && <Board key={state.round} state={state} send={send} busy={busy} />}
+            {(state?.phase === 'playing' || state?.phase === 'revealed') && <Play key={state.round} state={state} send={send} busy={busy} />}
           </motion.div>
         </AnimatePresence>
+
+        {state?.proposal && <Proposal state={state} send={send} busy={busy} />}
+        {switching &&
+          state &&
+          createPortal(
+            <div className="overlay" onClick={() => setSwitching(false)}>
+              <div className="sheet" role="dialog" aria-modal="true" aria-label="Cambiar juego" onClick={(e) => e.stopPropagation()}>
+                <button type="button" className="btn ghost" onClick={() => setSwitching(false)}>
+                  ✕ Cerrar
+                </button>
+                <div className="panel switcher">
+                  <h2>¿A qué quieren jugar?</h2>
+                  <p className="hint">{state.rival} tiene que aceptar. La ronda actual se pierde.</p>
+                  <ModeSelector
+                    value={state.mode}
+                    onChange={(mode) => {
+                      send({ action: 'propose', mode });
+                      setSwitching(false);
+                    }}
+                  />
+                </div>
+              </div>
+            </div>,
+            document.body,
+          )}
       </main>
     </MotionConfig>
+  );
+}
+
+function Proposal({ state, send, busy }) {
+  const { mode, mine } = state.proposal;
+  const game = `${MODES[mode].icon} ${MODES[mode].name}`;
+  return (
+    <div className="proposal" role="alert">
+      <b>{mine ? `Le propusiste ${game} a ${state.rival}. Esperando…` : `${state.rival} quiere cambiar a ${game}`}</b>
+      {mine ? (
+        <button type="button" className="btn ghost" disabled={busy} onClick={() => send({ action: 'reject' })}>
+          Cancelar
+        </button>
+      ) : (
+        <>
+          <button type="button" className="btn" disabled={busy} onClick={() => send({ action: 'accept', mode })}>
+            Aceptar
+          </button>
+          <button type="button" className="btn ghost" disabled={busy} onClick={() => send({ action: 'reject' })}>
+            No, gracias
+          </button>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -281,30 +352,55 @@ function Waiting({ state }) {
   );
 }
 
+const BOARDS = { categorias: CategoryBoard, puntos: PointsBoard };
+
+function Play(props) {
+  const Mode = BOARDS[props.state.mode] ?? Board;
+  return <Mode {...props} />;
+}
+
+function Pending({ state, children }) {
+  return (
+    <section className="panel center">
+      {children}
+      <h2>Esperando a {state.rival}…</h2>
+      <div className="dots">
+        <i />
+        <i />
+        <i />
+      </div>
+    </section>
+  );
+}
+
 function Picking({ state, send, busy }) {
   const classic = state.mode === 'clasico';
   if (state.myPick) {
     return (
-      <section className="panel center">
-        <SecretCard id={state.myPick} label={classic ? 'Tu personaje' : `${state.rival} es…`} />
-        <h2>Esperando a {state.rival}…</h2>
-        <div className="dots">
-          <i />
-          <i />
-          <i />
-        </div>
-      </section>
+      <Pending state={state}>
+        {state.mode === 'categorias' ? (
+          <p>
+            La categoría de {state.rival}: <b>{state.myPick}</b>
+          </p>
+        ) : state.mode === 'puntos' ? (
+          <p>Tu lista de {state.myPick.length} ya está lista ✅</p>
+        ) : (
+          <SecretCard id={state.myPick} label={classic ? 'Tu personaje' : `${state.rival} es…`} />
+        )}
+      </Pending>
     );
   }
+  const pick = (id) => send({ action: 'pick', id });
   return (
     <>
       {state.rivalReady && <p className="notice">{state.rival} ya eligió. ¡Te toca!</p>}
-      <Picker
-        key={state.mode}
-        busy={busy}
-        title={classic ? 'Elegí tu personaje secreto' : `Elegí quién va a ser ${state.rival}`}
-        onPick={(id) => send({ action: 'pick', id })}
-      />
+      {state.mode === 'categorias' ? (
+        <CategoryForm rival={state.rival} busy={busy} onPick={pick} storageKey={`quien-ideas-${state.code}-${state.round}`} />
+      ) : state.mode === 'puntos' ? (
+        <ListPicker state={state} busy={busy} onPick={pick} />
+      ) : (
+        <Picker key={state.mode} busy={busy} title={classic ? 'Elegí tu personaje secreto' : `Elegí quién va a ser ${state.rival}`} onPick={pick} />
+      )}
     </>
   );
 }
@@ -315,24 +411,10 @@ function Board({ state, send, busy }) {
   const uncovered = Boolean(state.rivalPick); // mi carta tapada ya se ve
   const storageKey = `quien-bajadas-${state.code}-${state.round}`;
   const [down, setDown] = useState(() => new Set(JSON.parse(sessionStorage.getItem(storageKey) || '[]')));
-  const [asking, setAsking] = useState(false);
 
   useEffect(() => sessionStorage.setItem(storageKey, JSON.stringify([...down])), [down, storageKey]);
 
-  useEffect(() => {
-    if (!uncovered) return;
-    const burst = (x) => confetti({ particleCount: 110, spread: 75, origin: { x, y: 0.7 }, disableForReducedMotion: true });
-    burst(0.2);
-    const timer = setTimeout(() => burst(0.8), 250);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return () => clearTimeout(timer);
-  }, [uncovered]);
-
-  useEffect(() => {
-    if (!asking) return;
-    const timer = setTimeout(() => setAsking(false), 4000);
-    return () => clearTimeout(timer);
-  }, [asking]);
+  useCelebration(uncovered);
 
   const toggle = (id) =>
     setDown((current) => {
@@ -366,23 +448,11 @@ function Board({ state, send, busy }) {
 
       <div className="actions">
         {revealed ? (
-          <motion.button type="button" className="btn big" initial={{ scale: 0 }} animate={{ scale: 1 }} disabled={busy} onClick={() => send({ action: 'next' })}>
-            Jugar otra ronda 🔁
-          </motion.button>
+          <NextRoundButton busy={busy} onNext={() => send({ action: 'next' })} />
         ) : uncovered ? (
           <p className="notice">Esperando a que {state.rival} adivine y revele…</p>
         ) : (
-          <motion.button
-            type="button"
-            className={asking ? 'btn big pink' : 'btn big'}
-            animate={asking ? { rotate: [0, -3, 3, -3, 3, 0] } : { rotate: 0 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.93 }}
-            disabled={busy}
-            onClick={() => (asking ? send({ action: 'reveal' }) : setAsking(true))}
-          >
-            {asking ? '¿Seguro? Tocá de nuevo' : '👀 Revelar'}
-          </motion.button>
+          <RevealButton busy={busy} onReveal={() => send({ action: 'reveal' })} />
         )}
       </div>
       </aside>
