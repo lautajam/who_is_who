@@ -201,6 +201,12 @@ assert.throws(() => createRoom('ABCD', '   '), /nombre/);
     assert.equal(dial(q).step, 'result', 'se destapa sola');
   };
 
+  assert.throws(() => act(room, a.token, { action: 'clue', clue: 'x', target: 101 }), /zona/);
+  {
+    const copy = structuredClone(room);
+    act(copy, a.token, { action: 'clue', clue: 'x', target: 0 });
+    assert.equal(copy.dial.target, 0, 'la zona queda donde se la puso a mano');
+  }
   // Las puntas escritas a mano viajan con la pista.
   act(room, a.token, { action: 'clue', clue: 'Lisa Simpson', left: ' Burro ', right: 'Genio' });
   assert.equal(dial(b).left, 'Burro');

@@ -6,7 +6,7 @@ Juego de a dos para jugar en llamada. Cinco modos:
 - **¿Quién soy?:** solo las dos cartas.
 - **Categorías:** cada uno le pone una categoría al otro (“pelo rosa”), pregunta por personajes y anota los que entran hasta adivinarla.
 - **Puntos:** cada uno elige 10 personajes y da pistas para que el otro los adivine. La primera pista vale 10 puntos y cada una más resta 1, hasta un mínimo de 1.
-- **La Aguja:** sale una escala (“burro ↔ genio”) y una zona secreta. Uno escribe una pista (un personaje, una comida, lo que sea) y el otro mueve la aguja: 10 puntos en azul, 5 en rojo y 0 afuera. Quien dio la pista ve en vivo cómo se mueve la aguja, y al confirmarla se destapa sola. El rival ve “?????” en las puntas hasta que está la pista. Quien da la pista puede mover la zona al azar y cambiar las puntas, que se mantienen de un turno a otro (las de la lista están en `lib/scales.js`), cada uno pasa de turno cuando quiere, queda un historial y la partida termina cuando los dos aceptan, con la misma cantidad de turnos para cada uno.
+- **La Aguja:** sale una escala (“burro ↔ genio”) y una zona secreta. Uno escribe una pista (un personaje, una comida, lo que sea) y el otro mueve la aguja: 10 puntos en azul, 5 en rojo y 0 afuera. Quien dio la pista ve en vivo cómo se mueve la aguja, y al confirmarla se destapa sola. El rival ve “?????” en las puntas hasta que está la pista. Quien da la pista puede arrastrar la zona con el mouse o el dedo (o moverla al azar) y cambiar las puntas, que se mantienen de un turno a otro (las de la lista están en `lib/scales.js`), cada uno pasa de turno cuando quiere, queda un historial y la partida termina cuando los dos aceptan, con la misma cantidad de turnos para cada uno.
 
 ## Probarlo en tu compu
 

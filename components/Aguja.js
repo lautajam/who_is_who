@@ -17,7 +17,8 @@ const wedge = (from, to) => {
   return `M100 100 L${point(a, 92)} A92 92 0 0 1 ${point(b, 92)} Z`;
 };
 
-// La rueda. Sin "target" está tapada, sin "needle" no hay aguja y con "onMove" se puede arrastrar.
+// La rueda. Sin "target" está tapada, sin "needle" no hay aguja y con "onMove" se puede arrastrar
+// (la aguja al adivinar, la zona al dar la pista).
 function Wheel({ target, needle, onMove }) {
   const svg = useRef(null);
   const move = (e) => {
@@ -90,6 +91,8 @@ function Turn({ state, send, busy }) {
   const sentAt = useRef(0);
   const [clue, setClue] = useState('');
   const [draft, setDraft] = useState({ left: dial.left, right: dial.right });
+  const [aim, setAim] = useState(dial.target); // dónde dejo la zona antes de dar la pista
+  useEffect(() => setAim(dial.target), [dial.target]);
   // Con 🎲 las puntas cambian en el servidor: se actualiza lo escrito.
   useEffect(() => setDraft({ left: dial.left, right: dial.right }), [dial.left, dial.right]);
   useCelebration(dial.step === 'result' && dial.history.at(-1).points === 10);
@@ -124,7 +127,10 @@ function Turn({ state, send, busy }) {
           {dial.clue}
         </p>
       )}
-      <Wheel target={dial.target} needle={guessing ? needle : dial.step === 'guess' ? dial.needle : dial.guess} onMove={guessing ? setNeedle : null} />
+      <Wheel
+        target={choosing && dial.giver ? aim : dial.target}
+        needle={guessing ? needle : dial.step === 'guess' ? dial.needle : dial.guess} onMove={guessing ? setNeedle : choosing && dial.giver ? setAim : null}
+      />
       <Ends {...(choosing && dial.giver ? draft : dial)} />
       {choosing && dial.giver && (
         <ScaleEditor {...draft} busy={busy} onChange={setDraft} onReroll={() => play({ action: 'reroll' })} onRetarget={() => play({ action: 'retarget' })} />
@@ -134,7 +140,7 @@ function Turn({ state, send, busy }) {
           className="row clue"
           onSubmit={(e) => {
             e.preventDefault();
-            play({ action: 'clue', clue, ...draft });
+            play({ action: 'clue', clue, target: aim, ...draft });
           }}
         >
           <input aria-label="Tu pista" placeholder="Escribí tu pista" value={clue} maxLength={40} onChange={(e) => setClue(e.target.value)} />
