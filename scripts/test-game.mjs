@@ -106,12 +106,25 @@ assert.throws(() => createRoom('ABCD', '   '), /nombre/);
   act(room, a.token, { action: 'remove', id: y });
 
   act(room, a.token, { action: 'reveal' });
-  assert.equal(view(room, a.token).rivalPick, 'Rubios');
-  assert.equal(room.phase, 'playing');
-  act(room, b.token, { action: 'reveal' });
+  assert.equal(view(room, a.token).rivalPick, null, 'en este modo no se revela a mano');
+
+  // Beto marca los intentos de Ana.
+  act(room, b.token, { action: 'judge', hit: false, fails: 0 });
+  act(room, b.token, { action: 'judge', hit: false, fails: 0 }); // doble toque: se ignora
+  assert.deepEqual(view(room, a.token).myTries, { fails: 1, won: false });
+  act(room, b.token, { action: 'judge', hit: false, fails: 1 });
+  assert.equal(view(room, a.token).rivalPick, null);
+  act(room, b.token, { action: 'judge', hit: false, fails: 2 });
+  assert.equal(view(room, a.token).rivalPick, 'Rubios', 'sin intentos ya la ve');
+  assert.equal(room.phase, 'playing', 'el otro sigue');
+  act(room, b.token, { action: 'judge', hit: true, fails: 3 });
+  assert.equal(view(room, a.token).myTries.won, false, 'ya no puede adivinar');
+  act(room, a.token, { action: 'judge', hit: true, fails: 0 });
   assert.equal(room.phase, 'revealed');
+  assert.equal(view(room, b.token).myTries.won, true);
   act(room, a.token, { action: 'next' });
   assert.deepEqual(room.players[0].found, []);
+  assert.equal(room.players[0].fails, 0);
 }
 
 // Puntos
@@ -256,4 +269,44 @@ assert.throws(() => createRoom('ABCD', '   '), /nombre/);
   assert.equal(room.phase, 'revealed');
 }
 
-console.log(`OK: ${characters.length} personajes y reglas de los cinco modos`);
+// Equipos
+{
+  const room = createRoom('ABCD', 'Ana', 'equipos');
+  const b = joinRoom(room, 'Beto');
+  const a = room.players[0];
+  const game = (p) => view(room, p.token).teams;
+  assert.equal(game(a).step, 'setup');
+  assert.throws(() => act(room, a.token, { action: 'config', size: 4 }), /tamaño/);
+  assert.throws(() => act(room, a.token, { action: 'config', category: 'Nada' }), /categoría/);
+  assert.throws(() => act(room, a.token, { action: 'config', category: 'Ficción argentina', size: 7 }), /alcanzan/);
+  act(room, b.token, { action: 'config', category: 'Pokémon', size: 3 });
+  assert.equal(game(a).category, 'Pokémon');
+  act(room, a.token, { action: 'start' });
+
+  const [first, second] = game(a).myTurn ? [a, b] : [b, a];
+  act(room, second.token, { action: 'draw' });
+  assert.equal(game(second).mine.length, 0, 'no se puede sacar fuera de turno');
+  act(room, first.token, { action: 'draw' });
+  act(room, first.token, { action: 'draw' }); // doble toque: se ignora
+  assert.equal(game(first).mine.length, 1);
+  for (let i = 1; i < 6; i++) act(room, (i % 2 ? second : first).token, { action: 'draw' });
+  assert.equal(game(a).step, 'vote');
+  const all = [...game(a).mine, ...game(a).rival];
+  assert.equal(new Set(all).size, 6, 'no se repiten personajes');
+  assert.ok(all.every((id) => characters.find((c) => c.id === id).category === 'Pokémon'));
+
+  act(room, a.token, { action: 'vote', choice: 'me' });
+  assert.equal(game(b).rivalVote, null, 'el voto no se ve antes de votar');
+  assert.equal(game(b).rivalVoted, true);
+  act(room, b.token, { action: 'vote', choice: 'me' });
+  assert.equal(room.phase, 'playing', 'no coinciden');
+  assert.equal(game(b).rivalVote, 'rival');
+  act(room, b.token, { action: 'vote', choice: 'rival' });
+  assert.equal(room.phase, 'revealed');
+  assert.deepEqual([game(a).winner, game(b).winner], ['me', 'rival']);
+  act(room, b.token, { action: 'next' });
+  assert.equal(game(a).step, 'setup');
+  assert.deepEqual(game(a).mine, []);
+}
+
+console.log(`OK: ${characters.length} personajes y reglas de los seis modos`);

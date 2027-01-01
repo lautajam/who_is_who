@@ -1,11 +1,12 @@
 # Adiviná · Juegos de cultura pop
 
-Juego de a dos para jugar en llamada. Cinco modos:
+Juego de a dos para jugar en llamada. Seis modos:
 
 - **¿Quién es Quién?:** el clásico, con tablero de 24.
 - **¿Quién soy?:** solo las dos cartas.
-- **Categorías:** cada uno le pone una categoría al otro (“pelo rosa”), pregunta por personajes y anota los que entran hasta adivinarla.
+- **Categorías:** cada uno le pone una categoría al otro (“pelo rosa”), pregunta por personajes y anota los que entran hasta adivinarla. Hay 3 intentos, que marca el otro: gana el primero que acierta, y quien los gasta pierde mientras su rival sigue.
 - **Puntos:** cada uno elige 10 personajes y da pistas para que el otro los adivine. La primera pista vale 10 puntos y cada una más resta 1, hasta un mínimo de 1.
+- **Equipos:** eligen categoría (o todo el catálogo) y cuántos por equipo (3, 5, 7 u 11). Por turnos cada uno saca un personaje al azar y, con los dos equipos armados, votan quién ganó.
 - **La Aguja:** sale una escala (“burro ↔ genio”) y una zona secreta. Uno escribe una pista (un personaje, una comida, lo que sea) y el otro mueve la aguja: 10 puntos en azul, 5 en rojo y 0 afuera. Quien dio la pista ve en vivo cómo se mueve la aguja, y al confirmarla se destapa sola. El rival ve “?????” en las puntas hasta que está la pista. Quien da la pista puede arrastrar la zona con el mouse o el dedo (o moverla al azar) y cambiar las puntas, que se mantienen de un turno a otro (las de la lista están en `lib/scales.js`), cada uno pasa de turno cuando quiere, queda un historial y la partida termina cuando los dos aceptan, con la misma cantidad de turnos para cada uno.
 
 ## Probarlo en tu compu

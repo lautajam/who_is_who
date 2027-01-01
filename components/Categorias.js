@@ -1,10 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { PickerSheet } from './Picker';
 import { drawCategories } from '../lib/categories';
-import { WILDCARD } from '../lib/game';
-import { BY_ID, Caption, NextRoundButton, Photo, RevealButton, useCelebration } from './Card';
+import { TRIES, WILDCARD } from '../lib/game';
+import { BY_ID, Caption, NextRoundButton, Photo, useCelebration } from './Card';
 
 // Las ideas de esta ronda. Quedan guardadas para que no cambien al recargar.
 function roundIdeas(key) {
@@ -101,11 +101,51 @@ function Lists({ yes, no, onRemove }) {
   );
 }
 
+// Los intentos gastados se van tachando.
+function Tries({ fails, won }) {
+  return (
+    <p className="tries" aria-label={won ? 'Adivinó' : `Quedan ${TRIES - fails} de ${TRIES} intentos`}>
+      {Array.from({ length: TRIES }, (_, i) => (
+        <span key={i} className={i < fails ? 'used' : ''}>
+          {i < fails ? '✕' : i + 1}
+        </span>
+      ))}
+      {won ? <b>¡Adivinó! ✅</b> : fails === TRIES ? <b>Sin intentos</b> : null}
+    </p>
+  );
+}
+
+// Lo que marca el rival. Pide un segundo toque para no tachar sin querer.
+function Judge({ tries, busy, onJudge }) {
+  const [asking, setAsking] = useState(null);
+  useEffect(() => {
+    setAsking(null);
+  }, [tries.fails]);
+  useEffect(() => {
+    if (asking === null) return;
+    const timer = setTimeout(() => setAsking(null), 4000);
+    return () => clearTimeout(timer);
+  }, [asking]);
+  const button = (hit, label, style) => (
+    <button type="button" className={style} disabled={busy} onClick={() => (asking === hit ? onJudge(hit) : setAsking(hit))}>
+      {asking === hit ? '¿Seguro? Tocá de nuevo' : label}
+    </button>
+  );
+  return (
+    <div className="toolbar">
+      {button(false, '❌ Falló', 'btn no')}
+      {button(true, '✅ ¡Acertó!', 'btn')}
+    </div>
+  );
+}
+
 export function CategoryBoard({ state, send, busy }) {
   const over = state.phase === 'revealed';
-  const uncovered = Boolean(state.rivalPick); // mi categoría ya se ve
+  const uncovered = Boolean(state.rivalPick); // ya no adivino más: se ve mi categoría
+  const { myTries, rivalTries } = state;
+  const lost = myTries.fails === TRIES;
   const [adding, setAdding] = useState(false);
-  useCelebration(uncovered);
+  useCelebration(myTries.won);
 
   const add = (id, fits = true) => {
     send({ action: 'add', id, fits });
@@ -114,8 +154,9 @@ export function CategoryBoard({ state, send, busy }) {
 
   return (
     <div className="stack cats">
-      {!over && state.rivalRevealed && <p className="notice">{state.rival} ya reveló. ¡Seguí hasta adivinar la tuya!</p>}
-      {uncovered && !over && <p className="notice">Esperando a que {state.rival} adivine y revele…</p>}
+      {over && <p className="notice">{myTries.won ? '¡Ganaste! 🏆' : rivalTries.won ? `Ganó ${state.rival} 🏆` : 'Nadie adivinó 🤷'}</p>}
+      {!over && rivalTries.fails === TRIES && <p className="notice">{state.rival} se quedó sin intentos. ¡Seguí vos!</p>}
+      {!over && lost && <p className="notice">Perdiste: te quedaste sin intentos. {state.rival} sigue jugando.</p>}
 
       <div className="toolbar">
         {over && <NextRoundButton busy={busy} onNext={() => send({ action: 'next' })} />}
@@ -124,7 +165,6 @@ export function CategoryBoard({ state, send, busy }) {
             <button type="button" className="btn big pink" onClick={() => setAdding(true)}>
               ➕ Agregar personaje
             </button>
-            <RevealButton busy={busy} onReveal={() => send({ action: 'reveal' })} />
           </>
         )}
       </div>
@@ -133,11 +173,14 @@ export function CategoryBoard({ state, send, busy }) {
         <section className="panel side">
           <h2>Tu categoría</h2>
           <p className="category">{state.rivalPick ?? '???'}</p>
+          <Tries {...myTries} />
           <Lists yes={state.myList} no={state.myOut} onRemove={over ? null : (id) => send({ action: 'remove', id })} />
         </section>
         <section className="panel side">
           <h2>La de {state.rival}</h2>
           <p className="category">{state.myPick}</p>
+          <Tries {...rivalTries} />
+          {!over && !state.rivalRevealed && <Judge tries={rivalTries} busy={busy} onJudge={(hit) => send({ action: 'judge', hit, fails: rivalTries.fails })} />}
           <Lists yes={state.rivalList} no={state.rivalOut} />
         </section>
       </div>

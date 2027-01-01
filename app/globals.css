@@ -168,7 +168,7 @@ button.badge { min-width: 28px; font-size: 0.9rem; }
 .cats .notice { margin-bottom: 0; }
 .cats .sides { align-items: stretch; }
 .cats .side { grid-template-rows: auto auto 1fr; gap: 8px; padding: 16px; min-width: 0; }
-.cats .list { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 10px; padding: 8px 8px 8px 4px; height: clamp(150px, calc(100vh - 390px), 500px); overflow-y: auto; align-content: start; grid-auto-rows: max-content; }
+.cats .list { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 10px; padding: 8px 8px 8px 4px; height: clamp(150px, calc(100vh - 450px), 500px); overflow-y: auto; align-content: start; grid-auto-rows: max-content; }
 .cats .name { font-size: 0.75rem; }
 .cats .name small { display: none; }
 .cats .item .badge { top: -4px; right: -4px; }
@@ -177,7 +177,7 @@ button.badge { min-width: 28px; font-size: 0.9rem; }
 .split h3 { font-size: 0.95rem; }
 .split .out .tile { filter: grayscale(1) brightness(0.7); }
 .btn.no { background: #a3143f; color: #fff; }
-.split .hint { align-self: center; min-height: clamp(150px, calc(100vh - 390px), 500px); display: grid; place-items: center; font-size: 0.85rem; }
+.split .hint { align-self: center; min-height: clamp(150px, calc(100vh - 450px), 500px); display: grid; place-items: center; font-size: 0.85rem; }
 .sheet { display: grid; gap: 10px; justify-items: end; align-self: start; width: min(100%, 1000px); }
 .sheet .picker { width: 100%; background: #2a1a62; }
 .sheet .catalog { max-height: 48vh; }
@@ -210,12 +210,12 @@ button.badge { min-width: 28px; font-size: 0.9rem; }
   .home .mode { padding: 8px 12px; }
 }
 
-/* Inicio en pantallas anchas: nombre y código lado a lado, y los cinco juegos en una fila */
+/* Inicio en pantallas anchas: nombre y código lado a lado, y los seis juegos en dos filas */
 .who { display: grid; gap: 8px; }
 @media (min-width: 900px) {
   .home { max-width: 1160px; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
   .home > .or, .home > .modes, .home > .btn.big { grid-column: 1 / -1; }
-  .home .modes { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; margin-bottom: 0; }
+  .home .modes { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; margin-bottom: 0; }
   .home > .btn.big { justify-self: center; min-width: 320px; }
 }
 
@@ -287,3 +287,22 @@ input.slider { flex: none; width: 100%; max-width: 420px; padding: 0; border: 0;
   .dial-center { grid-column: auto; order: 0; }
   .log { align-self: stretch; max-height: calc(100vh - 110px); overflow-y: auto; }
 }
+
+/* Equipos */
+.field { display: grid; gap: 8px; justify-items: center; width: 100%; font-weight: 600; }
+select { width: 100%; max-width: 320px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--line); background: #2a1a62; color: var(--text); font: inherit; }
+.sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.versus { max-width: 640px; width: 100%; gap: 10px; padding: 14px; }
+.teams { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; width: 100%; align-items: start; }
+.team { display: grid; gap: 10px; padding: 12px; text-align: center; }
+.team.winner { border: 3px solid var(--yellow); box-shadow: 0 0 30px rgba(255, 210, 63, 0.4); }
+.roster { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.roster > * { width: clamp(72px, 7.2vw, 100px); }
+.roster .name { font-size: 0.72rem; }
+.roster .unknown { display: grid; place-items: center; aspect-ratio: 4 / 6; border: 3px dashed var(--line); border-radius: 12px; font-size: 1.6rem; opacity: 0.6; }
+
+/* Categorías: intentos */
+.tries { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.tries span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line); font-weight: 700; }
+.tries span.used { background: #a3143f; border-color: #a3143f; }
+.cats .side .toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }

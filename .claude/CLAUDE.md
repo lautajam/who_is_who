@@ -17,12 +17,13 @@ Juego web de a dos sobre cultura pop, para jugar en llamada. Next.js + React, si
 | --- | --- |
 | `lib/game.js` | Reglas puras: modos, jugadas (`act`) y lo que ve cada jugador (`view`) |
 | `lib/dial.js`, `lib/scales.js` | Reglas y escalas del modo `aguja` |
+| `lib/teams.js` | Reglas del modo `equipos` |
 | `lib/api.js` | GET/POST de las salas, común a Vercel y Cloudflare |
 | `lib/store.js` | Salas en Upstash Redis o en memoria (Vercel y local) |
 | `worker/index.js` | API en Cloudflare (Durable Object) |
 | `app/api/room/route.api.js` | API en Vercel |
 | `components/Game.js` | Inicio, sala, selector de modos, polling y tablero de `clasico` y `quiensoy` |
-| `components/Categorias.js`, `components/Puntos.js`, `components/Aguja.js` | Pantallas de esos modos |
+| `components/Categorias.js`, `components/Puntos.js`, `components/Aguja.js`, `components/Equipos.js` | Pantallas de esos modos |
 | `components/Card.js`, `components/Picker.js` | Cartas, fotos y selector de personajes |
 | `lib/categories.js` | Ideas para el modo Categorías |
 | `data/characters.json`, `public/p/` | Catálogo y fotos (generados; no leerlos enteros) |

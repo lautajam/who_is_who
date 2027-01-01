@@ -6,6 +6,7 @@ import Picker from './Picker';
 import { CategoryBoard, CategoryForm } from './Categorias';
 import { ListPicker, PointsBoard } from './Puntos';
 import { DialBoard } from './Aguja';
+import { TeamsBoard } from './Equipos';
 import { CHARACTERS, NextRoundButton, Photo, RevealButton, SecretCard, Tile, useCelebration } from './Card';
 
 const POLL_MS = 1500;
@@ -16,6 +17,7 @@ const MODES = {
   categorias: { icon: '🏷️', name: 'Categorías', help: 'Le ponés una categoría a tu rival (“pelo rosa”) y tu rival a vos. Preguntá por personajes, anotá los que entran y adiviná la tuya.' },
   puntos: { icon: '🔟', name: 'Puntos', help: 'Cada uno elige 10 personajes y da pistas para que el otro los adivine. Cuantas menos pistas, más puntos.' },
   aguja: { icon: '🎯', name: 'La Aguja', help: 'Sale una escala (burro ↔ genio) y una zona secreta. Escribís una pista y tu rival mueve la aguja hasta donde cree que está.' },
+  equipos: { icon: '⚔️', name: 'Equipos', help: 'Por turnos sale un personaje al azar para cada uno. Con los dos equipos armados, discuten y votan cuál gana.' },
 };
 const NAMES_A = ['Capibara', 'Mate', 'Alfajor', 'Carpincho', 'Choripán', 'Michi', 'Fernet', 'Ñandú'];
 const NAMES_B = ['Picante', 'Místico', 'Turbo', 'Sigma', 'Feroz', 'Cósmico', 'Fachero', 'God'];
@@ -363,7 +365,7 @@ function Waiting({ state }) {
   );
 }
 
-const BOARDS = { categorias: CategoryBoard, puntos: PointsBoard, aguja: DialBoard };
+const BOARDS = { categorias: CategoryBoard, puntos: PointsBoard, aguja: DialBoard, equipos: TeamsBoard };
 
 function Play(props) {
   const Mode = BOARDS[props.state.mode] ?? Board;
