@@ -230,6 +230,7 @@ assert.throws(() => createRoom('ABCD', '   '), /nombre/);
   assert.equal(typeof dial(b).target, 'number');
   act(room, b.token, { action: 'turn', turn: 0 });
   assert.equal(dial(b).step, 'clue');
+  assert.deepEqual([dial(b).left, dial(b).right], ['Burro', 'Genio'], 'las puntas siguen en el turno siguiente');
   assert.equal(dial(b).giver, true);
   play(b, a);
   assert.equal(room.phase, 'revealed');
