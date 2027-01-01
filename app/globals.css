@@ -210,12 +210,12 @@ button.badge { min-width: 28px; font-size: 0.9rem; }
   .home .mode { padding: 8px 12px; }
 }
 
-/* Inicio en pantallas anchas: nombre y código lado a lado, y los cuatro juegos en una fila */
+/* Inicio en pantallas anchas: nombre y código lado a lado, y los cinco juegos en una fila */
 .who { display: grid; gap: 8px; }
 @media (min-width: 900px) {
-  .home { max-width: 1040px; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+  .home { max-width: 1160px; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
   .home > .or, .home > .modes, .home > .btn.big { grid-column: 1 / -1; }
-  .home .modes { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; margin-bottom: 0; }
+  .home .modes { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; margin-bottom: 0; }
   .home > .btn.big { justify-self: center; min-width: 320px; }
 }
 
@@ -239,4 +239,51 @@ main:has(.home) { min-height: 100vh; display: flex; flex-direction: column; just
 }
 @media (prefers-reduced-motion: reduce) {
   .blobs i, .marquee div, .dots i { animation: none; }
+}
+
+/* La Aguja */
+.dial-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+.dial-center { grid-column: 1 / -1; order: -1; display: grid; gap: 8px; width: 100%; max-width: 600px; margin: 0 auto; }
+.score { max-width: none; width: 100%; gap: 6px; padding: 8px 14px; }
+.score h2 { font-size: 1.4rem; }
+.score .category { font-size: 1.3rem; }
+.dial { max-width: none; width: 100%; gap: 8px; padding: 12px 20px; }
+.dial h2 { font-size: 1.35rem; }
+.dial .category { font-size: 1.3rem; }
+.dial .btn { padding: 9px 16px; }
+.dial input:not(.slider) { padding: 8px 14px; }
+.wheel { display: block; width: 100%; }
+.dial .wheel { max-width: min(420px, 42vh); min-width: 240px; }
+.wheel.movable { cursor: grab; touch-action: none; }
+.wheel .rim { fill: var(--ink); stroke: #fff; stroke-width: 3; }
+.wheel .face-plate { fill: #d9f7ee; }
+.wheel .zone-red { fill: #e8364f; }
+.wheel .zone-blue { fill: #2563eb; }
+.wheel .needle { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; transform-origin: 100px 100px; transition: transform 0.35s linear; }
+.wheel.movable .needle { transition: none; }
+.wheel .hub { fill: var(--pink); stroke: var(--ink); stroke-width: 3; }
+.ends { display: flex; justify-content: space-between; gap: 16px; width: 100%; color: var(--yellow); }
+.ends b:last-child { text-align: right; }
+.scale-editor { display: grid; gap: 8px; width: 100%; }
+.dial .row { width: 100%; }
+.dial .row input { width: 100%; }
+.dial .toolbar, .ending { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.ending { margin: 0 auto; }
+input.slider { flex: none; width: 100%; max-width: 420px; padding: 0; border: 0; background: none; accent-color: var(--pink); }
+.log { display: grid; gap: 8px; align-content: start; padding: 10px; text-align: center; }
+.log ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; list-style: none; }
+.log li { display: grid; gap: 2px; align-content: start; justify-items: center; padding: 6px; border-radius: 12px; background: rgba(0, 0, 0, 0.22); font-size: 0.85rem; line-height: 1.2; overflow-wrap: anywhere; }
+.log small { opacity: 0.7; font-size: 0.75rem; }
+/* Nombres muy largos: como mucho dos renglones y "…" (el nombre entero aparece al pasar el mouse) */
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%; overflow-wrap: anywhere; }
+/* Todas las tarjetas del historial miden lo mismo: nombre en un renglón y puntas en tres */
+.log b.clamp { -webkit-line-clamp: 1; }
+.log small.clamp { -webkit-line-clamp: 3; min-height: 3.6em; }
+.log span { color: var(--cyan); font-weight: 600; font-size: 0.78rem; }
+
+/* En pantallas anchas: tu historial, el juego y el historial del otro, sin bajar la página. */
+@media (min-width: 1000px) {
+  .dial-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 1fr); }
+  .dial-center { grid-column: auto; order: 0; }
+  .log { align-self: stretch; max-height: calc(100vh - 110px); overflow-y: auto; }
 }

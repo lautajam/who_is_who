@@ -5,14 +5,17 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import Picker from './Picker';
 import { CategoryBoard, CategoryForm } from './Categorias';
 import { ListPicker, PointsBoard } from './Puntos';
+import { DialBoard } from './Aguja';
 import { CHARACTERS, NextRoundButton, Photo, RevealButton, SecretCard, Tile, useCelebration } from './Card';
 
 const POLL_MS = 1500;
+const LIVE_MS = 350; // mientras miro cómo el otro mueve la aguja
 const MODES = {
   clasico: { icon: '🕵️', name: '¿Quién es Quién?', help: 'El de siempre: elegís tu personaje secreto y adivinás el de tu rival preguntando por sí o no, con un tablero de 24.' },
   quiensoy: { icon: '🤔', name: '¿Quién soy?', help: 'Sin tablero: vos elegís el personaje de tu rival y tu rival el tuyo. Cada uno tiene que adivinar quién es.' },
   categorias: { icon: '🏷️', name: 'Categorías', help: 'Le ponés una categoría a tu rival (“pelo rosa”) y tu rival a vos. Preguntá por personajes, anotá los que entran y adiviná la tuya.' },
   puntos: { icon: '🔟', name: 'Puntos', help: 'Cada uno elige 10 personajes y da pistas para que el otro los adivine. Cuantas menos pistas, más puntos.' },
+  aguja: { icon: '🎯', name: 'La Aguja', help: 'Sale una escala (burro ↔ genio) y una zona secreta. Escribís una pista y tu rival mueve la aguja hasta donde cree que está.' },
 };
 const NAMES_A = ['Capibara', 'Mate', 'Alfajor', 'Carpincho', 'Choripán', 'Michi', 'Fernet', 'Ñandú'];
 const NAMES_B = ['Picante', 'Místico', 'Turbo', 'Sigma', 'Feroz', 'Cósmico', 'Fachero', 'God'];
@@ -48,6 +51,8 @@ export default function Game() {
   const [busy, setBusy] = useState(false);
   const [switching, setSwitching] = useState(false);
   const version = useRef(0);
+  const live = useRef(false);
+  live.current = state?.dial?.step === 'guess' && state.dial.giver;
 
   const apply = useCallback((next) => {
     // Una respuesta vieja que llega tarde no tiene que pisar a una más nueva.
@@ -86,7 +91,7 @@ export default function Game() {
         setError(e.message);
         if ([403, 404, 410].includes(e.status)) return leave();
       }
-      if (alive) timer = setTimeout(poll, POLL_MS);
+      if (alive) timer = setTimeout(poll, live.current ? LIVE_MS : POLL_MS);
     };
     poll();
     return () => {
@@ -111,9 +116,12 @@ export default function Game() {
   };
 
   const send = useCallback(
-    async (body) => {
-      setBusy(true);
-      setError('');
+    // "quiet": avisos que van solos (la aguja en movimiento), sin bloquear botones ni mostrar errores.
+    async (body, { quiet } = {}) => {
+      if (!quiet) {
+        setBusy(true);
+        setError('');
+      }
       try {
         const data = await api('/api/room', session?.token, { code: session?.code, round: state?.round, ...body });
         if (data.token) {
@@ -125,9 +133,9 @@ export default function Game() {
         }
         apply(data.state);
       } catch (e) {
-        setError(e.message);
+        if (!quiet) setError(e.message);
       } finally {
-        setBusy(false);
+        if (!quiet) setBusy(false);
       }
     },
     [session, state?.round, apply],
@@ -202,7 +210,7 @@ export default function Game() {
                 </button>
                 <div className="panel switcher">
                   <h2>¿A qué quieren jugar?</h2>
-                  <p className="hint">{state.rival} tiene que aceptar. La ronda actual se pierde.</p>
+                  <p className="hint">{state.rival} tiene que aceptar. {state.mode === 'aguja' ? 'La partida y su historial se pierden.' : 'La ronda actual se pierde.'}</p>
                   <ModeSelector
                     value={state.mode}
                     onChange={(mode) => {
@@ -355,7 +363,7 @@ function Waiting({ state }) {
   );
 }
 
-const BOARDS = { categorias: CategoryBoard, puntos: PointsBoard };
+const BOARDS = { categorias: CategoryBoard, puntos: PointsBoard, aguja: DialBoard };
 
 function Play(props) {
   const Mode = BOARDS[props.state.mode] ?? Board;

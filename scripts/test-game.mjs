@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import characters from '../data/characters.json' with { type: 'json' };
 import { GRACE_MS, act, createRoom, goneName, joinRoom, view } from '../lib/game.js';
+import { scoreFor } from '../lib/dial.js';
 
 assert.ok(characters.length >= 1000, `hay solo ${characters.length} personajes`);
 assert.equal(new Set(characters.map((c) => c.id)).size, characters.length, 'hay ids repetidos');
@@ -164,4 +165,88 @@ assert.throws(() => createRoom('ABCD', '   '), /nombre/);
   assert.throws(() => act(room, a.token, { action: 'propose', mode: 'nada' }), /no existe/);
 }
 
-console.log(`OK: ${characters.length} personajes y reglas de los cuatro modos`);
+// La Aguja
+{
+  assert.deepEqual([50, 54, 55, 62, 63].map((g) => scoreFor(50, g)), [10, 10, 5, 5, 0]);
+
+  const room = createRoom('ABCD', 'Ana', 'aguja');
+  const b = joinRoom(room, 'Beto');
+  const a = room.players[0];
+  assert.equal(room.phase, 'playing', 'no hay nada que elegir antes');
+  const dial = (p) => view(room, p.token).dial;
+  assert.equal(dial(a).giver, true);
+  assert.equal(dial(b).target, null, 'no se puede filtrar la zona');
+
+  assert.deepEqual([dial(b).left, dial(b).right], [null, null], 'las puntas no se ven antes de la pista');
+  const before = dial(a).left;
+  act(room, b.token, { action: 'reroll' });
+  assert.equal(dial(a).left, before, 'las puntas las cambia solo quien da la pista');
+  assert.throws(() => act(room, a.token, { action: 'clue', clue: 'Homero', left: ' ', right: 'Genio' }), /puntas/);
+  act(room, b.token, { action: 'clue', clue: 'Homero' });
+  assert.equal(dial(a).step, 'clue', 'la pista la da solo a quien le toca');
+
+  for (let n = 0; n < 100; n++) {
+    const previous = room.dial.target;
+    act(room, b.token, { action: 'retarget' });
+    assert.equal(room.dial.target, previous, 'la zona la mueve solo quien da la pista');
+    act(room, a.token, { action: 'retarget' });
+    assert.ok(Math.abs(room.dial.target - previous) > 12 && room.dial.target >= 5 && room.dial.target <= 95);
+  }
+
+  // Un turno entero: da la pista "p", adivina "q".
+  const play = (p, q) => {
+    act(room, p.token, { action: 'clue', clue: 'Lisa Simpson' });
+    assert.equal(dial(q).target, null, 'la zona sigue tapada hasta poner la aguja');
+    act(room, q.token, { action: 'guess', guess: room.dial.target });
+    assert.equal(dial(q).step, 'result', 'se destapa sola');
+  };
+
+  // Las puntas escritas a mano viajan con la pista.
+  act(room, a.token, { action: 'clue', clue: 'Lisa Simpson', left: ' Burro ', right: 'Genio' });
+  assert.equal(dial(b).left, 'Burro');
+  act(room, a.token, { action: 'move', guess: 10 });
+  assert.equal(dial(a).needle, 50, 'quien dio la pista no mueve la aguja');
+  act(room, b.token, { action: 'move', guess: 30 });
+  assert.equal(dial(a).needle, 30, 'se ve en vivo');
+  assert.equal(dial(b).step, 'guess', 'mover no destapa');
+  assert.equal(dial(b).target, null);
+  act(room, b.token, { action: 'guess', guess: room.dial.target });
+  assert.equal(dial(b).myScore, 10);
+  assert.equal(dial(a).rivalScore, 10);
+  assert.equal(dial(b).history[0].clue, 'Lisa Simpson');
+  assert.equal(typeof dial(b).target, 'number');
+
+  // Con un solo turno jugado, aceptar el final no alcanza: falta que adivine Ana.
+  act(room, a.token, { action: 'end' });
+  act(room, a.token, { action: 'end' });
+  assert.equal(dial(b).end, 'theirs', 'no se puede aceptar la propia');
+  act(room, b.token, { action: 'end' });
+  assert.equal(room.phase, 'playing');
+  act(room, a.token, { action: 'turn', turn: 0 });
+  act(room, a.token, { action: 'turn', turn: 0 }); // segundo toque: se ignora
+  assert.equal(dial(a).step, 'clue');
+  assert.equal(dial(b).step, 'result', 'el otro no avanza solo');
+  assert.equal(dial(b).clue, 'Lisa Simpson');
+  assert.equal(typeof dial(b).target, 'number');
+  act(room, b.token, { action: 'turn', turn: 0 });
+  assert.equal(dial(b).step, 'clue');
+  assert.equal(dial(b).giver, true);
+  play(b, a);
+  assert.equal(room.phase, 'revealed');
+  assert.equal(dial(a).over, true);
+  assert.equal(dial(a).history.length, 2);
+
+  act(room, a.token, { action: 'next' });
+  assert.deepEqual(dial(a).history, [], 'la partida nueva empieza de cero');
+
+  // Con turnos parejos y ninguno a medias, se termina apenas aceptan.
+  play(a, b);
+  act(room, a.token, { action: 'turn' });
+  act(room, b.token, { action: 'turn' });
+  play(b, a);
+  act(room, a.token, { action: 'end' });
+  act(room, b.token, { action: 'end' });
+  assert.equal(room.phase, 'revealed');
+}
+
+console.log(`OK: ${characters.length} personajes y reglas de los cinco modos`);
